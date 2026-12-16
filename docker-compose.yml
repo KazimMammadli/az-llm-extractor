@@ -1,0 +1,55 @@
+# Demo service: Ollama (CPU, local GGUF) + FastAPI extractor.
+# Usage: docker compose up --build   ->   http://localhost:8080
+services:
+  ollama:
+    image: docker.io/ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./models:/models:ro,z
+      - ./Modelfile.docker:/Modelfile.docker:ro,z
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        ollama serve &
+        SERVER_PID=$$!
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        if ! ollama list | grep -q '^qwen2.5-3b-q4'; then
+          ollama create qwen2.5-3b-q4 -f /Modelfile.docker
+        fi
+        wait $$SERVER_PID
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 && ollama list | grep -q '^qwen2.5-3b-q4'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  api:
+    build: .
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      BACKEND: ollama
+      MODEL: qwen2.5-3b-q4
+      BASE_URL: http://ollama:11434
+      PROMPT: v3
+      SHOTS: knn_mixed  # needs ./data/az_negatives_pool.jsonl (NEG_POOL)
+      LOWERCASE_FILTER: "1"  # drop predicted entities that start lowercase (not proper names)
+      K: "${K:-8}"  # k=16 is the evaluated GPU config; k=8 (val F1 0.867 vs 0.876) keeps CPU latency ~10 s
+      NUM_CTX: "4096"
+      # Alternative: OpenAI-compatible vLLM endpoint (e.g. 7B on a GPU host).
+      # Remove the `ollama` dependency above if you use this.
+      # BACKEND: openai
+      # MODEL: Qwen/Qwen2.5-7B-Instruct
+      # BASE_URL: http://your-vllm-host:8000
+      # API_KEY: your-key-if-required
+    volumes:
+      - ./data:/app/data:ro,z
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

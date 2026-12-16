@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azerbaijani NER</title>
+<style>
+:root{--bg:#fafafa;--fg:#1a1a1a;--muted:#5c5c5c;--card:#fff;--line:#d4d4d8;--accent:#1f4fd8;--accent-fg:#fff;
+--per-bg:#fde68a;--per-fg:#5b3d00;--org-bg:#bfdbfe;--org-fg:#0b2a5c;--loc-bg:#bbf7d0;--loc-fg:#0b3d1d;
+--warn-bg:#fff4d6;--warn-fg:#6b4700;--err-bg:#fde2e2;--err-fg:#7a1212}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececec;--muted:#a0a0a8;--card:#1c1c20;--line:#3a3a42;--accent:#7aa2ff;--accent-fg:#0a0a0a;
+--per-bg:#6b4d00;--per-fg:#ffe9a8;--org-bg:#1e3a6e;--org-fg:#cfe3ff;--loc-bg:#14502b;--loc-fg:#c8f7d8;
+--warn-bg:#3d3000;--warn-fg:#ffe29a;--err-bg:#4a1a1a;--err-fg:#ffc9c9}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:.5rem 0 1rem}
+textarea{width:100%;min-height:110px;padding:10px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;resize:vertical}
+button{margin-top:8px;padding:9px 18px;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-fg);border:0;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:.85rem;margin-left:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:16px}
+#highlight{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2}
+mark{padding:1px 3px;border-radius:4px;color:inherit}
+mark.PER{background:var(--per-bg);color:var(--per-fg)}mark.ORG{background:var(--org-bg);color:var(--org-fg)}mark.LOC{background:var(--loc-bg);color:var(--loc-fg)}
+.chip{font-size:.65rem;font-weight:700;margin-left:4px;padding:0 4px;border-radius:3px;border:1px solid currentColor;vertical-align:middle}
+.banner{margin-top:16px;padding:10px 12px;border-radius:6px}
+.warn{background:var(--warn-bg);color:var(--warn-fg)}.err{background:var(--err-bg);color:var(--err-fg)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.92rem}
+.examples{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.ex{margin:0;padding:4px 10px;font-size:.85rem;font-weight:400;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+details.card summary{cursor:pointer;font-weight:600}
+.shot{margin-top:10px;font-size:.9rem;overflow-wrap:anywhere}
+.shot .ents{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+.ec{font-size:.78rem;padding:1px 6px;border-radius:4px}
+.ec.PER{background:var(--per-bg);color:var(--per-fg)}.ec.ORG{background:var(--org-bg);color:var(--org-fg)}.ec.LOC{background:var(--loc-bg);color:var(--loc-fg)}
+.ec b{font-size:.65rem;margin-left:4px}
+.meta{color:var(--muted);font-size:.82rem;margin-top:10px}
+.filtered{color:var(--muted);font-size:.82rem;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Azerbaijani NER extractor</h1>
+<label for="text" class="hint" style="margin:0">Text (max 2000 characters)</label>
+<textarea id="text" maxlength="2000">İlham Əliyev Bakı Dövlət Universitetində çıxış etdi.</textarea>
+<div><button id="go" type="button">Extract</button><span class="hint">Ctrl+Enter</span></div>
+<div class="examples" id="examples" aria-label="Example sentences"></div>
+<div id="banner" class="banner" role="alert" hidden></div>
+<section id="result" hidden>
+  <div class="card"><div id="highlight"></div></div>
+  <div class="filtered" id="filtered" hidden></div>
+  <div class="card table-wrap"><table><thead><tr><th>Text</th><th>Type</th><th>Start</th><th>End</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <details class="card" id="simbox" hidden><summary>Similar training examples used</summary><div id="sims"></div></details>
+  <div class="meta" id="meta"></div>
+</section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var box=$("text"),go=$("go"),banner=$("banner"),result=$("result");
+function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function showBanner(cls,msgs){banner.replaceChildren();banner.className="banner "+cls;
+  msgs.forEach(function(m){banner.appendChild(el("div",null,m))});banner.hidden=false}
+function render(text,d){
+  var hl=$("highlight");hl.replaceChildren();
+  var ents=d.entities.slice().sort(function(a,b){return a.start-b.start}),pos=0;
+  ents.forEach(function(e){
+    if(e.start<pos)return;
+    if(e.start>pos)hl.appendChild(document.createTextNode(text.slice(pos,e.start)));
+    var m=el("mark",e.type,text.slice(e.start,e.end));
+    m.appendChild(el("span","chip",e.type));hl.appendChild(m);pos=e.end});
+  if(pos<text.length)hl.appendChild(document.createTextNode(text.slice(pos)));
+  var rows=$("rows");rows.replaceChildren();
+  d.entities.forEach(function(e){var tr=el("tr");
+    [e.text,e.type,String(e.start),String(e.end)].forEach(function(v){tr.appendChild(el("td",null,v))});rows.appendChild(tr)});
+  if(!d.entities.length){var tr=el("tr"),td=el("td",null,"No entities found");td.colSpan=4;tr.appendChild(td);rows.appendChild(tr)}
+  var fl=d.filtered||[],fe=$("filtered");
+  fe.textContent=fl.length?"Filtered (lowercase, not a proper name): "+fl.map(function(f){return f.text+" ("+f.type+")"}).join(", "):"";
+  fe.hidden=!fl.length;
+  var g=d.grounding===null?"n/a":(d.grounding*100).toFixed(0)+"%";
+  $("meta").textContent="model: "+d.model+" | backend: "+d.backend+" | latency: "+Math.round(d.latency_ms)+" ms (total "+Math.round(d.total_ms)+" ms) | grounding: "+g+" | valid JSON: "+(d.valid_json?"yes":"no")+" | prompt "+d.prompt+(d.k?" \u00b7 "+d.k+" similar examples":"");
+  var sims=$("sims");sims.replaceChildren();
+  var exs=d.examples||[];
+  exs.forEach(function(x){var b=el("div","shot");b.appendChild(el("div",null,x.text));
+    var c=el("div","ents");
+    x.entities.forEach(function(e){var t=/^(PER|ORG|LOC)$/.test(e.type)?e.type:"";var s2=el("span","ec "+t,e.text);s2.appendChild(el("b",null,e.type));c.appendChild(s2)});
+    if(!x.entities.length)c.appendChild(el("span","hint","(no entities)"));
+    b.appendChild(c);sims.appendChild(b)});
+  $("simbox").hidden=!exs.length;
+  var w=[];
+  if(!d.valid_json)w.push("The model returned invalid JSON; no entities could be extracted.");
+  if(d.truncated)w.push("The model output was truncated.");
+  if(d.unaligned.length)w.push("Could not locate in the text: "+d.unaligned.map(function(u){return u.text+" ("+u.type+")"}).join(", "));
+  if(w.length)showBanner("warn",w);
+  result.hidden=false}
+async function run(){
+  var text=box.value.trim();banner.hidden=true;
+  if(!text){showBanner("err",["Please enter some text."]);return}
+  go.disabled=true;go.textContent="Extracting\u2026 (~5\u201310 s on CPU)";
+  try{
+    var r=await fetch("/extract",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});
+    if(!r.ok){var msg="Request failed ("+r.status+")";
+      try{var j=await r.json();if(typeof j.detail==="string")msg+=": "+j.detail;else if(r.status===422)msg+=": invalid input"}catch(_){}
+      result.hidden=true;showBanner("err",[msg]);return}
+    render(text,await r.json())
+  }catch(e){result.hidden=true;showBanner("err",["Network error: could not reach the service."])}
+  finally{go.disabled=false;go.textContent="Extract"}}
+["Fuad Əliyev Azərbaycan Texniki Universitetində dərs deyir.","Qazax qəzası Səfəvilər dövründə Gəncə bəylərbəyiliyinin tərkibinə daxil idi.","Prezident İlham Əliyev Fransa Prezidenti Emmanuel Makronla Parisdə görüşdü.","SOCAR şirkəti Bakı Ağ Şəhər layihəsinə investisiya qoyub."].forEach(function(t){
+  var b=el("button","ex",t);b.type="button";b.addEventListener("click",function(){box.value=t;box.focus()});$("examples").appendChild(b)});
+go.addEventListener("click",run);
+box.addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+})();
+</script>
+</body>
+</html>
