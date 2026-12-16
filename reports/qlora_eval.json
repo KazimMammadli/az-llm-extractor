@@ -1,0 +1,172 @@
+{
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "sft_sec": 11174.9,
+  "val": {
+    "val_gold": {
+      "model": "qwen2.5-3b-qlora-sft",
+      "mode": "GOLD",
+      "n_sentences": 1676,
+      "schema_validity_rate": 0.9994,
+      "grounding_rate": 0.9984,
+      "micro_f1": 0.8813,
+      "precision": 0.8796,
+      "recall": 0.8831,
+      "per_f1": 0.8703,
+      "org_f1": 0.6611,
+      "loc_f1": 0.9154,
+      "throughput_tok_s": 72.31
+    },
+    "val_wiki": {
+      "model": "qwen2.5-3b-qlora-sft",
+      "mode": "WIKIANN",
+      "n_sentences": 1000,
+      "schema_validity_rate": 0.999,
+      "grounding_rate": 0.9977,
+      "micro_f1": 0.8462,
+      "precision": 0.8446,
+      "recall": 0.8478,
+      "per_f1": 0.8622,
+      "org_f1": 0.7775,
+      "loc_f1": 0.8777,
+      "throughput_tok_s": 65.21
+    },
+    "neg_val": {
+      "n_sentences": 245,
+      "false_positive_sentences": 2,
+      "false_positive_sentence_rate": 0.0082,
+      "false_positive_sentence_rate_ci95": [
+        0.0022,
+        0.0293
+      ],
+      "false_positive_entities": 2,
+      "false_positive_entities_per_sentence": 0.0082,
+      "false_positive_type_counts": {
+        "PER": 0,
+        "ORG": 0,
+        "LOC": 2
+      },
+      "raw_predicted_sentence_rate": 0.0082,
+      "by_source": {
+        "wiki": {
+          "n": 200,
+          "false_positive_sentences": 1,
+          "false_positive_sentence_rate": 0.005,
+          "false_positive_sentence_rate_ci95": [
+            0.0009,
+            0.0278
+          ],
+          "false_positive_entities": 1,
+          "false_positive_entities_per_sentence": 0.005,
+          "false_positive_type_counts": {
+            "PER": 0,
+            "ORG": 0,
+            "LOC": 1
+          }
+        },
+        "synthetic_handwritten": {
+          "n": 45,
+          "false_positive_sentences": 1,
+          "false_positive_sentence_rate": 0.0222,
+          "false_positive_sentence_rate_ci95": [
+            0.0039,
+            0.1157
+          ],
+          "false_positive_entities": 1,
+          "false_positive_entities_per_sentence": 0.0222,
+          "false_positive_type_counts": {
+            "PER": 0,
+            "ORG": 0,
+            "LOC": 1
+          }
+        }
+      }
+    }
+  },
+  "test_gold": {
+    "model": "qwen2.5-3b-qlora-sft",
+    "mode": "GOLD",
+    "n_sentences": 1677,
+    "schema_validity_rate": 1.0,
+    "grounding_rate": 0.9965,
+    "micro_f1": 0.8791,
+    "precision": 0.8757,
+    "recall": 0.8826,
+    "per_f1": 0.8747,
+    "org_f1": 0.6809,
+    "loc_f1": 0.9075,
+    "throughput_tok_s": 73.4,
+    "micro_f1_ci95": [
+      0.866,
+      0.8915
+    ]
+  },
+  "test_wikiann": {
+    "model": "qwen2.5-3b-qlora-sft",
+    "mode": "WIKIANN",
+    "n_sentences": 1000,
+    "schema_validity_rate": 1.0,
+    "grounding_rate": 0.9963,
+    "micro_f1": 0.8371,
+    "precision": 0.8246,
+    "recall": 0.8501,
+    "per_f1": 0.8499,
+    "org_f1": 0.739,
+    "loc_f1": 0.8939,
+    "throughput_tok_s": 63.89,
+    "micro_f1_ci95": [
+      0.815,
+      0.8563
+    ]
+  },
+  "neg_test_n245": {
+    "n_sentences": 245,
+    "false_positive_sentences": 4,
+    "false_positive_sentence_rate": 0.0163,
+    "false_positive_sentence_rate_ci95": [
+      0.0064,
+      0.0412
+    ],
+    "false_positive_entities": 4,
+    "false_positive_entities_per_sentence": 0.0163,
+    "false_positive_type_counts": {
+      "PER": 3,
+      "ORG": 0,
+      "LOC": 1
+    },
+    "raw_predicted_sentence_rate": 0.0163,
+    "by_source": {
+      "wiki": {
+        "n": 200,
+        "false_positive_sentences": 2,
+        "false_positive_sentence_rate": 0.01,
+        "false_positive_sentence_rate_ci95": [
+          0.0027,
+          0.0357
+        ],
+        "false_positive_entities": 2,
+        "false_positive_entities_per_sentence": 0.01,
+        "false_positive_type_counts": {
+          "PER": 1,
+          "ORG": 0,
+          "LOC": 1
+        }
+      },
+      "synthetic_handwritten": {
+        "n": 45,
+        "false_positive_sentences": 2,
+        "false_positive_sentence_rate": 0.0444,
+        "false_positive_sentence_rate_ci95": [
+          0.0123,
+          0.1483
+        ],
+        "false_positive_entities": 2,
+        "false_positive_entities_per_sentence": 0.0444,
+        "false_positive_type_counts": {
+          "PER": 2,
+          "ORG": 0,
+          "LOC": 0
+        }
+      }
+    }
+  }
+}
