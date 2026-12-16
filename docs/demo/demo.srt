@@ -1,0 +1,55 @@
+1
+00:00:02,073 --> 00:00:06,687
+This is a local demo of Azerbaijani named entity extraction.
+
+2
+00:00:06,687 --> 00:00:11,148
+A small language model runs on a CPU, behind a simple API.
+
+3
+00:00:11,648 --> 00:00:17,105
+I type a sentence, and the model replies with JSON that has to match a fixed schema.
+
+4
+00:00:17,105 --> 00:00:21,523
+The service then maps each entity back to exact character positions.
+
+5
+00:00:26,871 --> 00:00:31,752
+Here it finds a person and an organization, with start and end offsets.
+
+6
+00:00:31,752 --> 00:00:35,671
+The status line shows latency, grounding, and valid JSON.
+
+7
+00:00:36,171 --> 00:00:38,407
+Now a harder, historical sentence.
+
+8
+00:00:38,407 --> 00:00:45,971
+This small quantized model slips: it misses the district and the dynasty, and calls a historical province a person.
+
+9
+00:00:46,471 --> 00:00:54,364
+How good is it? On 1,000 WikiANN sentences, with strict scoring, every model returned valid JSON.
+
+10
+00:00:54,364 --> 00:01:00,386
+With two examples and no training, F1 rises from 0.43 at 3B to 0.61 at 7B.
+
+11
+00:01:00,386 --> 00:01:05,675
+A fine-tuned XLM-R reaches 0.88, so fine-tuning is the next step.
+
+12
+00:01:05,675 --> 00:01:11,371
+This quantized demo model scored 0.29 on a separate 100-sentence test.
+
+13
+00:01:11,871 --> 00:01:16,068
+The same API can point at a vLLM server for the larger model.
+
+14
+00:01:16,068 --> 00:01:21,021
+Every number in the repository can be re-derived from saved predictions.

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: az-llm-extractor
+abstract: >-
+  Azerbaijani PER/ORG/LOC extraction with LLMs: guided-JSON decoding, kNN few-shot prompts,
+  false-positive control on entity-free text, per-entity confidence from logprobs,
+  Label Studio pre-labels, a FastAPI/Docker demo and a QLoRA fine-tune of Qwen2.5-3B.
+authors:
+  - family-names: Mammadli
+    given-names: Kazim
+license: MIT
+repository-code: "https://github.com/KazimMammadli/az-llm-extractor"
+version: 0.1.0
+date-released: "2026-12-15"
+keywords:
+  - named entity recognition
+  - Azerbaijani
+  - structured extraction
+  - large language models
+  - human-in-the-loop
