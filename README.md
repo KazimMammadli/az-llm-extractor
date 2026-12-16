@@ -30,6 +30,8 @@ All tables, protocols and caveats: [docs/results.md](docs/results.md).
 
 ## Demo
 
+![Web UI showing live extraction with qwen2.5-3b-q4 on Ollama](docs/demo_ui.png)
+
 ```bash
 docker compose up --build        # web UI at http://localhost:8080
 curl -s http://localhost:8080/extract \
