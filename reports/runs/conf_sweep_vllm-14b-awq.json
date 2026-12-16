@@ -1,0 +1,249 @@
+{
+  "sweep_version": 1,
+  "label": "vllm-14b-awq",
+  "split": "validation",
+  "config_name": "v3-knn_mixed-k16",
+  "config": {
+    "name": "v3-knn_mixed-k16",
+    "prompt": "v3",
+    "shots": "knn_mixed",
+    "k": 16,
+    "n_shots": 16
+  },
+  "model_id": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+  "model_size_b": 14.0,
+  "quantization": "awq",
+  "tensor_parallel_size": 2,
+  "wikiann_report": "extract_vllm-14b-awq-v3-knn_mixed-k16_validation_n1000.json",
+  "negatives_report": "extract_vllm-14b-awq-v3-knn_mixed-k16_neg-validation_n245.json",
+  "wikiann_data_sha256": "2ae4aab02306d4cdab6686470de5cef0c3058492c33db33dbc855146fe24b9f4",
+  "negatives_data_sha256": "cfcd5e609a0ab73600cb82fb8c4509c7fcd75b572e9adc9ae3af569aa5d138eb",
+  "n_wikiann": 1000,
+  "n_negatives": 245,
+  "wikiann_unscored_records": 0,
+  "negatives_unscored_records": 0,
+  "logprobs": {
+    "enabled": true,
+    "num_logprobs": 1,
+    "mode_requested": "engine default (logprobs_mode not overridden)",
+    "mode_engine": "raw_logprobs",
+    "semantics": "logprob of each SAMPLED token; vLLM 'raw_logprobs' = before temperature/penalties/grammar mask",
+    "logprob_reconstruction_failures": 0,
+    "logprob_records_scored": 1000
+  },
+  "grid": [
+    0.0,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.97,
+    0.99
+  ],
+  "rule": "lowercase_drop first, then drop aligned spans whose entity conf (exp of the mean sampled-token logprob over its text+type tokens) < tau",
+  "rows": [
+    {
+      "tau": 0.0,
+      "micro_f1": 0.8811,
+      "micro_f1_ci95": [
+        0.8636,
+        0.8981
+      ],
+      "precision": 0.8735,
+      "recall": 0.8887,
+      "false_positive_sentence_rate": 0.0857,
+      "false_positive_sentence_rate_ci95": [
+        0.0567,
+        0.1275
+      ],
+      "false_positive_entities_per_sentence": 0.0898,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 0,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 0
+    },
+    {
+      "tau": 0.5,
+      "micro_f1": 0.8811,
+      "micro_f1_ci95": [
+        0.8636,
+        0.8981
+      ],
+      "precision": 0.8735,
+      "recall": 0.8887,
+      "false_positive_sentence_rate": 0.0857,
+      "false_positive_sentence_rate_ci95": [
+        0.0567,
+        0.1275
+      ],
+      "false_positive_entities_per_sentence": 0.0898,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 0,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 0
+    },
+    {
+      "tau": 0.6,
+      "micro_f1": 0.8811,
+      "micro_f1_ci95": [
+        0.8636,
+        0.8981
+      ],
+      "precision": 0.8735,
+      "recall": 0.8887,
+      "false_positive_sentence_rate": 0.0857,
+      "false_positive_sentence_rate_ci95": [
+        0.0567,
+        0.1275
+      ],
+      "false_positive_entities_per_sentence": 0.0898,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 0,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 0
+    },
+    {
+      "tau": 0.7,
+      "micro_f1": 0.8811,
+      "micro_f1_ci95": [
+        0.8636,
+        0.8981
+      ],
+      "precision": 0.8735,
+      "recall": 0.8887,
+      "false_positive_sentence_rate": 0.0857,
+      "false_positive_sentence_rate_ci95": [
+        0.0567,
+        0.1275
+      ],
+      "false_positive_entities_per_sentence": 0.0898,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 0,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 0
+    },
+    {
+      "tau": 0.8,
+      "micro_f1": 0.8811,
+      "micro_f1_ci95": [
+        0.8636,
+        0.8981
+      ],
+      "precision": 0.8735,
+      "recall": 0.8887,
+      "false_positive_sentence_rate": 0.0857,
+      "false_positive_sentence_rate_ci95": [
+        0.0567,
+        0.1275
+      ],
+      "false_positive_entities_per_sentence": 0.0898,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 0,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 0
+    },
+    {
+      "tau": 0.85,
+      "micro_f1": 0.881,
+      "micro_f1_ci95": [
+        0.8635,
+        0.8985
+      ],
+      "precision": 0.8741,
+      "recall": 0.888,
+      "false_positive_sentence_rate": 0.0816,
+      "false_positive_sentence_rate_ci95": [
+        0.0535,
+        0.1227
+      ],
+      "false_positive_entities_per_sentence": 0.0857,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 2,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 1
+    },
+    {
+      "tau": 0.9,
+      "micro_f1": 0.8809,
+      "micro_f1_ci95": [
+        0.8635,
+        0.8984
+      ],
+      "precision": 0.877,
+      "recall": 0.8849,
+      "false_positive_sentence_rate": 0.0735,
+      "false_positive_sentence_rate_ci95": [
+        0.047,
+        0.1131
+      ],
+      "false_positive_entities_per_sentence": 0.0776,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 11,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 3
+    },
+    {
+      "tau": 0.95,
+      "micro_f1": 0.8828,
+      "micro_f1_ci95": [
+        0.8652,
+        0.8997
+      ],
+      "precision": 0.8963,
+      "recall": 0.8698,
+      "false_positive_sentence_rate": 0.0571,
+      "false_positive_sentence_rate_ci95": [
+        0.0343,
+        0.0936
+      ],
+      "false_positive_entities_per_sentence": 0.0612,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 62,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 7
+    },
+    {
+      "tau": 0.97,
+      "micro_f1": 0.8777,
+      "micro_f1_ci95": [
+        0.8609,
+        0.8945
+      ],
+      "precision": 0.9038,
+      "recall": 0.8531,
+      "false_positive_sentence_rate": 0.0449,
+      "false_positive_sentence_rate_ci95": [
+        0.0253,
+        0.0786
+      ],
+      "false_positive_entities_per_sentence": 0.049,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 97,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 10
+    },
+    {
+      "tau": 0.99,
+      "micro_f1": 0.8659,
+      "micro_f1_ci95": [
+        0.8483,
+        0.8833
+      ],
+      "precision": 0.9251,
+      "recall": 0.8138,
+      "false_positive_sentence_rate": 0.0327,
+      "false_positive_sentence_rate_ci95": [
+        0.0166,
+        0.0631
+      ],
+      "false_positive_entities_per_sentence": 0.0367,
+      "wikiann_lc_dropped_spans": 11,
+      "wikiann_conf_dropped_spans": 182,
+      "neg_lc_dropped_spans": 28,
+      "neg_conf_dropped_spans": 13
+    }
+  ]
+}

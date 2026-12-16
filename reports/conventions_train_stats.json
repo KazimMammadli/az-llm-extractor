@@ -1,0 +1,613 @@
+{
+  "split": "train",
+  "n_sentences": 10000,
+  "entity_type_counts": {
+    "LOC": 5500,
+    "ORG": 3636,
+    "PER": 3789
+  },
+  "zero_entity_sentences": 0,
+  "zero_entity_fraction": 0.0,
+  "trailing_nouns": {
+    "şəhər": {
+      "n_after_entity_token": 388,
+      "inside": 31,
+      "outside": 357,
+      "begins_new": 0,
+      "inside_fraction": 0.0799,
+      "lowercase_only": {
+        "n": 357,
+        "inside": 9,
+        "outside": 348,
+        "inside_fraction": 0.0252
+      }
+    },
+    "kənd": {
+      "n_after_entity_token": 209,
+      "inside": 9,
+      "outside": 200,
+      "begins_new": 0,
+      "inside_fraction": 0.0431,
+      "lowercase_only": {
+        "n": 68,
+        "inside": 4,
+        "outside": 64,
+        "inside_fraction": 0.0588
+      }
+    },
+    "rayon": {
+      "n_after_entity_token": 205,
+      "inside": 199,
+      "outside": 6,
+      "begins_new": 0,
+      "inside_fraction": 0.9707,
+      "lowercase_only": {
+        "n": 201,
+        "inside": 195,
+        "outside": 6,
+        "inside_fraction": 0.9701
+      }
+    },
+    "ostan": {
+      "n_after_entity_token": 115,
+      "inside": 115,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 115,
+        "inside": 115,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "şəhristan": {
+      "n_after_entity_token": 118,
+      "inside": 118,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 118,
+        "inside": 118,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "dəniz": {
+      "n_after_entity_token": 122,
+      "inside": 122,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 102,
+        "inside": 102,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "çay": {
+      "n_after_entity_token": 2,
+      "inside": 1,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.5,
+      "lowercase_only": {
+        "n": 0,
+        "inside": 0,
+        "outside": 0,
+        "inside_fraction": null
+      }
+    },
+    "dağ": {
+      "n_after_entity_token": 17,
+      "inside": 12,
+      "outside": 4,
+      "begins_new": 1,
+      "inside_fraction": 0.7059,
+      "lowercase_only": {
+        "n": 12,
+        "inside": 8,
+        "outside": 4,
+        "inside_fraction": 0.6667
+      }
+    },
+    "göl": {
+      "n_after_entity_token": 4,
+      "inside": 4,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 4,
+        "inside": 4,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "qəsəbə": {
+      "n_after_entity_token": 19,
+      "inside": 8,
+      "outside": 11,
+      "begins_new": 0,
+      "inside_fraction": 0.4211,
+      "lowercase_only": {
+        "n": 13,
+        "inside": 2,
+        "outside": 11,
+        "inside_fraction": 0.1538
+      }
+    },
+    "vilayət": {
+      "n_after_entity_token": 61,
+      "inside": 61,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 59,
+        "inside": 59,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "respublika": {
+      "n_after_entity_token": 278,
+      "inside": 275,
+      "outside": 3,
+      "begins_new": 0,
+      "inside_fraction": 0.9892,
+      "lowercase_only": {
+        "n": 1,
+        "inside": 0,
+        "outside": 1,
+        "inside_fraction": 0.0
+      }
+    },
+    "universitet": {
+      "n_after_entity_token": 262,
+      "inside": 260,
+      "outside": 2,
+      "begins_new": 0,
+      "inside_fraction": 0.9924,
+      "lowercase_only": {
+        "n": 3,
+        "inside": 1,
+        "outside": 2,
+        "inside_fraction": 0.3333
+      }
+    },
+    "məktəb": {
+      "n_after_entity_token": 37,
+      "inside": 34,
+      "outside": 3,
+      "begins_new": 0,
+      "inside_fraction": 0.9189,
+      "lowercase_only": {
+        "n": 8,
+        "inside": 5,
+        "outside": 3,
+        "inside_fraction": 0.625
+      }
+    },
+    "muzey": {
+      "n_after_entity_token": 38,
+      "inside": 37,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.9737,
+      "lowercase_only": {
+        "n": 11,
+        "inside": 10,
+        "outside": 1,
+        "inside_fraction": 0.9091
+      }
+    },
+    "klub": {
+      "n_after_entity_token": 48,
+      "inside": 0,
+      "outside": 48,
+      "begins_new": 0,
+      "inside_fraction": 0.0,
+      "lowercase_only": {
+        "n": 40,
+        "inside": 0,
+        "outside": 40,
+        "inside_fraction": 0.0
+      }
+    },
+    "qəzet": {
+      "n_after_entity_token": 14,
+      "inside": 13,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.9286,
+      "lowercase_only": {
+        "n": 0,
+        "inside": 0,
+        "outside": 0,
+        "inside_fraction": null
+      }
+    },
+    "partiya": {
+      "n_after_entity_token": 123,
+      "inside": 123,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 1,
+        "inside": 1,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "adası": {
+      "n_after_entity_token": 17,
+      "inside": 16,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.9412,
+      "lowercase_only": {
+        "n": 17,
+        "inside": 16,
+        "outside": 1,
+        "inside_fraction": 0.9412
+      }
+    },
+    "yarımada": {
+      "n_after_entity_token": 19,
+      "inside": 19,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 19,
+        "inside": 19,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "okean": {
+      "n_after_entity_token": 8,
+      "inside": 8,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 6,
+        "inside": 6,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "körfəz": {
+      "n_after_entity_token": 13,
+      "inside": 13,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 13,
+        "inside": 13,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "ölkə": {
+      "n_after_entity_token": 7,
+      "inside": 4,
+      "outside": 3,
+      "begins_new": 0,
+      "inside_fraction": 0.5714,
+      "lowercase_only": {
+        "n": 3,
+        "inside": 0,
+        "outside": 3,
+        "inside_fraction": 0.0
+      }
+    },
+    "dövlət": {
+      "n_after_entity_token": 223,
+      "inside": 216,
+      "outside": 6,
+      "begins_new": 1,
+      "inside_fraction": 0.9686,
+      "lowercase_only": {
+        "n": 18,
+        "inside": 14,
+        "outside": 4,
+        "inside_fraction": 0.7778
+      }
+    },
+    "mahal": {
+      "n_after_entity_token": 14,
+      "inside": 14,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 4,
+        "inside": 4,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "bölgə": {
+      "n_after_entity_token": 8,
+      "inside": 2,
+      "outside": 6,
+      "begins_new": 0,
+      "inside_fraction": 0.25,
+      "lowercase_only": {
+        "n": 6,
+        "inside": 2,
+        "outside": 4,
+        "inside_fraction": 0.3333
+      }
+    },
+    "stadion": {
+      "n_after_entity_token": 40,
+      "inside": 39,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.975,
+      "lowercase_only": {
+        "n": 12,
+        "inside": 12,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "institut": {
+      "n_after_entity_token": 32,
+      "inside": 32,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 0,
+        "inside": 0,
+        "outside": 0,
+        "inside_fraction": null
+      }
+    },
+    "akademiya": {
+      "n_after_entity_token": 78,
+      "inside": 78,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 0,
+        "inside": 0,
+        "outside": 0,
+        "inside_fraction": null
+      }
+    },
+    "komitə": {
+      "n_after_entity_token": 22,
+      "inside": 22,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 0,
+        "inside": 0,
+        "outside": 0,
+        "inside_fraction": null
+      }
+    },
+    "şirkət": {
+      "n_after_entity_token": 27,
+      "inside": 12,
+      "outside": 15,
+      "begins_new": 0,
+      "inside_fraction": 0.4444,
+      "lowercase_only": {
+        "n": 16,
+        "inside": 1,
+        "outside": 15,
+        "inside_fraction": 0.0625
+      }
+    },
+    "teatr": {
+      "n_after_entity_token": 31,
+      "inside": 29,
+      "outside": 2,
+      "begins_new": 0,
+      "inside_fraction": 0.9355,
+      "lowercase_only": {
+        "n": 2,
+        "inside": 1,
+        "outside": 1,
+        "inside_fraction": 0.5
+      }
+    },
+    "kitabxana": {
+      "n_after_entity_token": 10,
+      "inside": 9,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.9,
+      "lowercase_only": {
+        "n": 2,
+        "inside": 1,
+        "outside": 1,
+        "inside_fraction": 0.5
+      }
+    },
+    "məscid": {
+      "n_after_entity_token": 27,
+      "inside": 26,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.963,
+      "lowercase_only": {
+        "n": 24,
+        "inside": 23,
+        "outside": 1,
+        "inside_fraction": 0.9583
+      }
+    },
+    "kilsə": {
+      "n_after_entity_token": 21,
+      "inside": 21,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 12,
+        "inside": 12,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "qala": {
+      "n_after_entity_token": 26,
+      "inside": 24,
+      "outside": 2,
+      "begins_new": 0,
+      "inside_fraction": 0.9231,
+      "lowercase_only": {
+        "n": 23,
+        "inside": 22,
+        "outside": 1,
+        "inside_fraction": 0.9565
+      }
+    },
+    "park": {
+      "n_after_entity_token": 29,
+      "inside": 29,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 3,
+        "inside": 3,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "meydan": {
+      "n_after_entity_token": 3,
+      "inside": 2,
+      "outside": 1,
+      "begins_new": 0,
+      "inside_fraction": 0.6667,
+      "lowercase_only": {
+        "n": 3,
+        "inside": 2,
+        "outside": 1,
+        "inside_fraction": 0.6667
+      }
+    },
+    "küçə": {
+      "n_after_entity_token": 1,
+      "inside": 1,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 1,
+        "inside": 1,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "prospekt": {
+      "n_after_entity_token": 2,
+      "inside": 2,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 2,
+        "inside": 2,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "çayı": {
+      "n_after_entity_token": 7,
+      "inside": 7,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 7,
+        "inside": 7,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "kanal": {
+      "n_after_entity_token": 5,
+      "inside": 5,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 4,
+        "inside": 4,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    },
+    "dərə": {
+      "n_after_entity_token": 3,
+      "inside": 3,
+      "outside": 0,
+      "begins_new": 0,
+      "inside_fraction": 1.0,
+      "lowercase_only": {
+        "n": 1,
+        "inside": 1,
+        "outside": 0,
+        "inside_fraction": 1.0
+      }
+    }
+  },
+  "parentheses_after_entity": {
+    "total": 736,
+    "open_inside_span": 736,
+    "with_closing": 736,
+    "whole_parenthetical_inside": 728,
+    "open_inside_fraction": 1.0
+  },
+  "quotes": {
+    "between_entity_tokens": 53,
+    "between_entity_tokens_and_inside": 46,
+    "quote_tagged_inside_entity": 108,
+    "quote_tokens": 4724,
+    "span_ends_with_quote": 63,
+    "span_starts_with_quote": 77,
+    "inside_fraction_when_between_entity_tokens": 0.8679,
+    "tagged_inside_fraction_of_all_quote_tokens": 0.0229
+  },
+  "title_like_sentences": {
+    "non_redirect_total": 9033,
+    "whole_sentence_single_span": 1100,
+    "short_no_terminal_punct": 2612,
+    "short_no_terminal_punct_whole_span": 1089,
+    "short_no_terminal_punct_whole_span_fraction": 0.4169
+  },
+  "redirects": {
+    "total": 967,
+    "first_token_O_fraction": 1.0,
+    "single_span_over_tokens_1_to_end": 962,
+    "single_span_over_tokens_1_to_end_fraction": 0.9948,
+    "type_distribution_of_single_spans": {
+      "ORG": 566,
+      "LOC": 124,
+      "PER": 272
+    },
+    "type_fractions": {
+      "ORG": 0.5884,
+      "LOC": 0.1289,
+      "PER": 0.2827
+    },
+    "majority_type": "ORG"
+  }
+}

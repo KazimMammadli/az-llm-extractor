@@ -1,0 +1,82 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "quantization": "awq",
+    "batch_size": 1,
+    "latency_s": 32.067,
+    "throughput_tok_s": 3.99,
+    "vram_gb": 14.26
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "quantization": "awq",
+    "batch_size": 4,
+    "latency_s": 32.258,
+    "throughput_tok_s": 15.87,
+    "vram_gb": 14.26
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "quantization": "awq",
+    "batch_size": 8,
+    "latency_s": 32.103,
+    "throughput_tok_s": 31.9,
+    "vram_gb": 14.26
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "quantization": "awq",
+    "batch_size": 16,
+    "latency_s": 32.922,
+    "throughput_tok_s": 62.21,
+    "vram_gb": 14.26
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "quantization": "awq",
+    "batch_size": 32,
+    "latency_s": 33.778,
+    "throughput_tok_s": 121.26,
+    "vram_gb": 14.26
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "fp16",
+    "batch_size": 1,
+    "latency_s": 5.112,
+    "throughput_tok_s": 25.04,
+    "vram_gb": 14.07
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "fp16",
+    "batch_size": 4,
+    "latency_s": 4.427,
+    "throughput_tok_s": 115.66,
+    "vram_gb": 14.07
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "fp16",
+    "batch_size": 8,
+    "latency_s": 4.646,
+    "throughput_tok_s": 220.4,
+    "vram_gb": 14.07
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "fp16",
+    "batch_size": 16,
+    "latency_s": 5.129,
+    "throughput_tok_s": 399.31,
+    "vram_gb": 14.07
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "fp16",
+    "batch_size": 32,
+    "latency_s": 6.674,
+    "throughput_tok_s": 613.72,
+    "vram_gb": 14.07
+  }
+]

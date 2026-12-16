@@ -1,0 +1,941 @@
+{
+  "kind": "negatives",
+  "model": "vllm-3b-fp16-v3-knn_mixed-lc",
+  "n_sentences": 245,
+  "n_answered": 245,
+  "request_error_count": 0,
+  "request_error_rate": 0.0,
+  "truncated_count": 1,
+  "schema_validity_rate": 0.9959,
+  "grounding_rate": 0.9298,
+  "avg_latency_ms": 0.0,
+  "false_positive_sentences": 43,
+  "false_positive_sentence_rate": 0.1755,
+  "false_positive_sentence_rate_ci95": [
+    0.133,
+    0.228
+  ],
+  "false_positive_entities": 46,
+  "false_positive_entities_per_sentence": 0.1878,
+  "false_positive_type_counts": {
+    "PER": 14,
+    "ORG": 12,
+    "LOC": 20
+  },
+  "raw_predicted_sentence_rate": 0.3592,
+  "by_source": {
+    "wiki": {
+      "n": 200,
+      "false_positive_sentences": 36,
+      "false_positive_sentence_rate": 0.18,
+      "false_positive_sentence_rate_ci95": [
+        0.1329,
+        0.2391
+      ],
+      "false_positive_entities": 39,
+      "false_positive_entities_per_sentence": 0.195,
+      "false_positive_type_counts": {
+        "PER": 9,
+        "ORG": 10,
+        "LOC": 20
+      }
+    },
+    "synthetic_handwritten": {
+      "n": 45,
+      "false_positive_sentences": 7,
+      "false_positive_sentence_rate": 0.1556,
+      "false_positive_sentence_rate_ci95": [
+        0.0775,
+        0.2878
+      ],
+      "false_positive_entities": 7,
+      "false_positive_entities_per_sentence": 0.1556,
+      "false_positive_type_counts": {
+        "PER": 5,
+        "ORG": 2,
+        "LOC": 0
+      }
+    }
+  },
+  "runtime": "vllm",
+  "vllm_version": "0.14.0",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "label": "vllm-3b-fp16",
+  "split": "test",
+  "config_name": "v3-knn_mixed",
+  "config": {
+    "name": "v3-knn_mixed",
+    "prompt": "v3",
+    "shots": "knn_mixed",
+    "k": 8,
+    "n_shots": 8
+  },
+  "quantization": "fp16",
+  "tensor_parallel_size": 1,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "max_model_len": 4096,
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "seed": 42,
+  "data_sha256": "9870bd2286565758b829ad757bdf5df7c947791b81671381e8e6a30c7df908a5",
+  "predictions_file": "predictions_vllm-3b-fp16-v3-knn_mixed-lc_neg-test_n245.jsonl",
+  "batch_wall_s": 87.1,
+  "generated_tokens": 3629,
+  "throughput_tok_s": 41.67,
+  "prompt_tokens": {
+    "min": 809,
+    "mean": 1030.7,
+    "max": 1208
+  },
+  "subset": null,
+  "latency_note": "Single offline batch; per-request latency/TTFT not measured.",
+  "negative_pool_sha256": "c92c2065b8748890e56a5c03ffeec06eeaa2a3f0c59d648b9194f9c187bf3b2c",
+  "examples": [
+    {
+      "index": 0,
+      "dataset_index": 0,
+      "id": "wiki-54745-0",
+      "source": "wiki",
+      "tokens": [
+        "Transmissiya",
+        "—",
+        "fırlanma",
+        "momentini",
+        "mühərrikdən",
+        "nəqliyyat",
+        "vasitəsinin",
+        "təkərlərinə",
+        ",",
+        "torna",
+        "dəzgahının",
+        "patronuna",
+        "ötürən",
+        "və",
+        "eyni",
+        "zamanda",
+        "gücün",
+        ",",
+        "sürətin",
+        "dəyişdirilməsi",
+        "üçün",
+        "mexanizmlər",
+        "toplusu",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": []
+    },
+    {
+      "index": 1,
+      "dataset_index": 1,
+      "id": "wiki-12249-21",
+      "source": "wiki",
+      "tokens": [
+        "Bu",
+        "barədə",
+        "nə",
+        "düşünürsünüz",
+        "?"
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": []
+    },
+    {
+      "index": 2,
+      "dataset_index": 2,
+      "id": "wiki-20750-6",
+      "source": "wiki",
+      "tokens": [
+        "Ailə",
+        "konfliktləri",
+        "getdikcə",
+        "kəskinləşir",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": []
+    },
+    {
+      "index": 3,
+      "dataset_index": 3,
+      "id": "wiki-18051-2",
+      "source": "wiki",
+      "tokens": [
+        "Gənc",
+        "bununla",
+        "barışmayıb",
+        "qisas",
+        "almağı",
+        "qət",
+        "edir",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"bununla\", \"type\": \"PER\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1,
+      "pred_before_lc": [
+        "O",
+        "B-PER",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": [
+        [
+          "bununla",
+          "PER"
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "dataset_index": 4,
+      "id": "wiki-18051-3",
+      "source": "wiki",
+      "tokens": [
+        "O",
+        ",",
+        "heç",
+        "bir",
+        "günahı",
+        "olmayan",
+        "iki",
+        "nəfəri",
+        "qətlə",
+        "yetirir",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"için\", \"type\": \"PER\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 1,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": []
+    },
+    {
+      "index": 5,
+      "dataset_index": 5,
+      "id": "wiki-67795-7",
+      "source": "wiki",
+      "tokens": [
+        "Yalnız",
+        "meşələrdə",
+        "və",
+        "dağlarda",
+        "yox",
+        ",",
+        "o",
+        "cümlədən",
+        "açıq",
+        "yerlərdə",
+        "yaşayır",
+        "və",
+        "balalayırlar",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"açıq yerlərdə\", \"type\": \"LOC\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": [
+        [
+          "açıq yerlərdə",
+          "LOC"
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "dataset_index": 6,
+      "id": "wiki-67795-10",
+      "source": "wiki",
+      "tokens": [
+        "Yeməyini",
+        "gəmiricilər",
+        ",",
+        "dovşanlar",
+        ",",
+        "quşlar",
+        ",",
+        "müxtəlif",
+        "bitkilər",
+        ",",
+        "balıqlar",
+        ",",
+        "sürünənlər",
+        "təşkil",
+        "edir",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"gəmiricilər\", \"type\": \"ORG\"}, {\"text\": \"dovşanlar\", \"type\": \"ORG\"}, {\"text\": \"quşlar\", \"type\": \"ORG\"}, {\"text\": \"müxtəlif bitkilər\", \"type\": \"ORG\"}, {\"text\": \"balıqlar\", \"type\": \"ORG\"}, {\"text\": \"sürünənlər\", \"type\": \"ORG\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 6,
+      "predicted_entities": 6,
+      "pred_before_lc": [
+        "O",
+        "B-ORG",
+        "O",
+        "B-ORG",
+        "O",
+        "B-ORG",
+        "O",
+        "B-ORG",
+        "I-ORG",
+        "O",
+        "B-ORG",
+        "O",
+        "B-ORG",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": [
+        [
+          "gəmiricilər",
+          "ORG"
+        ],
+        [
+          "dovşanlar",
+          "ORG"
+        ],
+        [
+          "quşlar",
+          "ORG"
+        ],
+        [
+          "müxtəlif bitkilər",
+          "ORG"
+        ],
+        [
+          "balıqlar",
+          "ORG"
+        ],
+        [
+          "sürünənlər",
+          "ORG"
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "dataset_index": 7,
+      "id": "wiki-17864-8",
+      "source": "wiki",
+      "tokens": [
+        "2009-cu",
+        "ilin",
+        "siyahıyaalınmasına",
+        "əsasən",
+        "kəndə",
+        "367",
+        "nəfər",
+        "əhali",
+        "yaşayır",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"kəndə\", \"type\": \"LOC\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": [
+        [
+          "kəndə",
+          "LOC"
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "dataset_index": 8,
+      "id": "wiki-51034-17",
+      "source": "wiki",
+      "tokens": [
+        "Lakin",
+        "yekun",
+        "nəticədə",
+        "birləşmə",
+        "baş",
+        "tutmamışdır",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": []
+    },
+    {
+      "index": 9,
+      "dataset_index": 9,
+      "id": "wiki-35228-9",
+      "source": "wiki",
+      "tokens": [
+        "Deyilənlərə",
+        "görə",
+        "uşaqlıqdan",
+        "oturaq",
+        "işlərə",
+        ",",
+        "yazıb-oxumağa",
+        ",",
+        "xəyalpərəstliyə",
+        "meyilli",
+        "olmuşdur",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0,
+      "pred_before_lc": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "lc_dropped": []
+    }
+  ],
+  "false_positive_examples": [
+    {
+      "id": "wiki-66711-4",
+      "source": "wiki",
+      "text": "Rəqsin tempi aramdır , bir qədər mubaliqəli , sıçrayışlı şəkildədir .",
+      "raw": "{\"entities\": [{\"text\": \"Rəqsin\", \"type\": \"ORG\"}]}"
+    },
+    {
+      "id": "wiki-72401-51",
+      "source": "wiki",
+      "text": "O , 50 mindən artıq əsirin qəddarlıqla öldürülməsində və onların dərilərindən bəzək əşyaları kimi istifadə edilməsində günahlandırılırdı .",
+      "raw": "{\"entities\": [{\"text\": \"50 mindən artıq əsirin\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-2538-373",
+      "source": "wiki",
+      "text": "Muzey bir ekspazisiya zalından , 14 fotostenddən , 10 vitrində ibarətdir .",
+      "raw": "{\"entities\": [{\"text\": \"ekspazisiya zalı\", \"type\": \"LOC\"}, {\"text\": \"14 fotostend\", \"type\": \"LOC\"}, {\"text\": \"10 vitrind\", \"type\": \"LOC\"}]}"
+    },
+    {
+      "id": "wiki-17772-7",
+      "source": "wiki",
+      "text": "2009-cu ilin siyahıyaalınmasına əsasən kəndə 1110 nəfər əhali yaşayır .",
+      "raw": "{\"entities\": [{\"text\": \"1110 nəfər əhali\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-70312-5",
+      "source": "wiki",
+      "text": "Surroqat ana isə yalnız bətnində uşağı gəzdirən və doğan qadındır .",
+      "raw": "{\"entities\": [{\"text\": \"Surroqat\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-7170-16",
+      "source": "wiki",
+      "text": "Bu illərdə mərkəzdə artıq parçalanmalar başlamışdı .",
+      "raw": "{\"entities\": [{\"text\": \"Bu illərdə\", \"type\": \"LOC\"}]}"
+    },
+    {
+      "id": "wiki-36757-1",
+      "source": "wiki",
+      "text": "Yarpağın rəngi , adətən , yaşıl olur .",
+      "raw": "{\"entities\": [{\"text\": \"Yarpağın\", \"type\": \"LOC\"}]}"
+    },
+    {
+      "id": "wiki-11024-2",
+      "source": "wiki",
+      "text": "Qızl və gümüş pul kimi 1869 – 1871-ci illərdə buraxılmışdır .",
+      "raw": "{\"entities\": [{\"text\": \"1869 – 1871-ci illərdə\", \"type\": \"LOC\"}]}"
+    },
+    {
+      "id": "wiki-71702-21",
+      "source": "wiki",
+      "text": "Xovsuz xalçalar toxuculuq sənətinin ən erkən dövrünə təsadüf edir .",
+      "raw": "{\"entities\": [{\"text\": \"Xovsuz xalçalar\", \"type\": \"ORG\"}]}"
+    },
+    {
+      "id": "wiki-71702-79",
+      "source": "wiki",
+      "text": "Ona 40 min ilmə vurulub .",
+      "raw": "{\"entities\": [{\"text\": \"Ona\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-18848-417",
+      "source": "wiki",
+      "text": "O , ənənəvi olaraq ölümü simvolizə edən ağaclara yenidən həyat vermişdir .",
+      "raw": "{\"entities\": [{\"text\": \"O\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-18848-469",
+      "source": "wiki",
+      "text": "Onun ifadəli və ədəbi məktubları 19-cu əsr yazıları arasında bu növün qabaqcıllarından idi .",
+      "raw": "{\"entities\": [{\"text\": \"19-cu əsr\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-68431-3",
+      "source": "wiki",
+      "text": "Dişilərdə 2 döş əmziyindən başqa , qasıq nahiyəsində də 2 əmzik vardır ki , bunlar balanın ana bədəninə yapışmasına xidmət edir .",
+      "raw": "{\"entities\": [{\"text\": \"2 döş əmziyindən başqa\", \"type\": \"LOC\"}, {\"text\": \"qasıq nahiyəsində\", \"type\": \"LOC\"}, {\"text\": \"balanın ana bədəninə yapışmasına xidmət edir\", \"type\": \"ORG\"}]}"
+    },
+    {
+      "id": "wiki-5310-8",
+      "source": "wiki",
+      "text": "İctimai-siyasi fəaliyyətini tələbəlik illərində də davam etdirir , buna görə də 1968-ci ildə bir qrup tələbə ilə birgə həbs edilir .",
+      "raw": "{\"entities\": [{\"text\": \"İctimai-siyasi\", \"type\": \"LOC\"}, {\"text\": \"1968-ci\", \"type\": \"LOC\"}, {\"text\": \"tələbə ilə\", \"type\": \"PER\"}, {\"text\": \"tələbə\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-9474-31",
+      "source": "wiki",
+      "text": "İl ərzində oxucuların sayı 34000 nəfərə , kitabxanaya gələnlərin sayı isə 245000 nəfərə çatmışdır .",
+      "raw": "{\"entities\": [{\"text\": \"İl ərzində oxucuların sayı 34000 nəfərə\", \"type\": \"LOC\"}, {\"text\": \"kitabxanaya gələnlərin sayı isə 245000 nəfərə\", \"type\": \"LOC\"}]}"
+    },
+    {
+      "id": "wiki-28029-38",
+      "source": "wiki",
+      "text": "Şəhərin hər küncündə yerləşən dükanlarda , demək olar ki , ağla gələn istənilən dəniz məhsulunu tapmaq olar .",
+      "raw": "{\"entities\": [{\"text\": \"Şəhərin hər küncündə yerləşən\", \"type\": \"LOC\"}, {\"text\": \"dünz\", \"type\": \"LOC\"}]}"
+    },
+    {
+      "id": "wiki-57712-21",
+      "source": "wiki",
+      "text": "Romalılar öz ölkələrində vuruşurdu , ona görədə hər dəfə ordu toplaya bilirdi .",
+      "raw": "{\"entities\": [{\"text\": \"Romalılar\", \"type\": \"ORG\"}]}"
+    },
+    {
+      "id": "wiki-1585-42",
+      "source": "wiki",
+      "text": "Onlar xüsusi hörmət və nüfuza malik olmuşlar .",
+      "raw": "{\"entities\": [{\"text\": \"Onlar\", \"type\": \"ORG\"}]}"
+    },
+    {
+      "id": "wiki-32556-6",
+      "source": "wiki",
+      "text": "Bir neçə filmdə quruluşçu rəssam , həm də geyim uzrə rəssam olmuşdur .",
+      "raw": "{\"entities\": [{\"text\": \"Bir neçə filmdə\", \"type\": \"PER\"}]}"
+    },
+    {
+      "id": "wiki-23025-3",
+      "source": "wiki",
+      "text": "Onların bəzilərindən hətta indi də istifadə olunur .",
+      "raw": "{\"entities\": [{\"text\": \"Onların bəzilərindən\", \"type\": \"LOC\"}]}"
+    }
+  ],
+  "postprocess": "lowercase_drop",
+  "postprocess_source_model": "vllm-3b-fp16-v3-knn_mixed",
+  "lc_dropped_spans": 60
+}

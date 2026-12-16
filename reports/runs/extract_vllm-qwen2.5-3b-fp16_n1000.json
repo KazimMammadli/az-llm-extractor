@@ -1,0 +1,470 @@
+{
+  "model": "vllm-qwen2.5-3b-fp16",
+  "n_sentences": 1000,
+  "n_answered": 1000,
+  "request_error_count": 0,
+  "request_error_rate": 0.0,
+  "truncated_count": 0,
+  "schema_validity_rate": 1.0,
+  "grounding_rate": 0.9457,
+  "micro_f1": 0.4296,
+  "micro_f1_ci95": [
+    0.394,
+    0.4632
+  ],
+  "precision": 0.495,
+  "recall": 0.3794,
+  "per_f1": 0.48,
+  "org_f1": 0.2996,
+  "loc_f1": 0.4644,
+  "avg_latency_ms": null,
+  "avg_eval_tps": 0.0,
+  "peak_vram_snapshot_mb": -1,
+  "error_breakdown": {
+    "correct": 491,
+    "wrong_type": 70,
+    "boundary": 181,
+    "boundary_and_type": 79,
+    "missed": 473,
+    "spurious": 171
+  },
+  "pred_error_breakdown": {
+    "correct": 491,
+    "wrong_type": 70,
+    "boundary": 181,
+    "boundary_and_type": 79,
+    "spurious": 171
+  },
+  "xlmr_reference": {
+    "model": "XLM-RoBERTa-base (fine-tuned, az-ner)",
+    "f1": 0.8822,
+    "f1_dedup": 0.8456,
+    "per_f1": 0.8826,
+    "org_f1": 0.8552,
+    "loc_f1": 0.9118
+  },
+  "runtime": "vllm",
+  "vllm_version": "0.14.0",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "fp16",
+  "tensor_parallel_size": 1,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "max_model_len": 2048,
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "seed": 42,
+  "data_sha256": "34b0e6ac2de82beb730b2e8734b8f7eb43cddc535666cb81242e34b7a23473a1",
+  "predictions_file": "predictions_vllm-qwen2.5-3b-fp16_n1000.jsonl",
+  "batch_wall_s": 34.49,
+  "generated_tokens": 24667,
+  "throughput_tok_s": 715.17,
+  "latency_note": "Single offline batch; per-request latency/TTFT not measured.",
+  "subset": null,
+  "examples": [
+    {
+      "index": 0,
+      "dataset_index": 0,
+      "tokens": [
+        "'",
+        "''",
+        "III.",
+        "Əhməd",
+        "''",
+        "'"
+      ],
+      "gold": [
+        "B-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "B-PER"
+      ],
+      "pred": [
+        "B-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"' '' III. Əhməd '' '\", \"type\": \"PER\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1
+    },
+    {
+      "index": 1,
+      "dataset_index": 1,
+      "tokens": [
+        "Cənubi",
+        "Qafqazda",
+        "ən",
+        "güclü",
+        "və",
+        "hazırlıqlı",
+        "ordu",
+        "hesab",
+        "edilir",
+        "."
+      ],
+      "gold": [
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Cənubi Qafqazda\", \"type\": \"LOC\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1
+    },
+    {
+      "index": 2,
+      "dataset_index": 2,
+      "tokens": [
+        "İqtisadiyyat",
+        "üzrə",
+        "Nobel",
+        "mükafatı",
+        "laureatlarının",
+        "siyahısı"
+      ],
+      "gold": [
+        "B-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER"
+      ],
+      "pred": [
+        "B-LOC",
+        "I-LOC",
+        "B-PER",
+        "I-PER",
+        "I-PER",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"İqtisadiyyat üzrə\", \"type\": \"LOC\"}, {\"text\": \"Nobel mükafatı laureatlarının\", \"type\": \"PER\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 2,
+      "predicted_entities": 2
+    },
+    {
+      "index": 3,
+      "dataset_index": 3,
+      "tokens": [
+        "Aechmea",
+        "mariae-reginae",
+        "''",
+        "H.",
+        "Wendland"
+      ],
+      "gold": [
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "B-PER",
+        "I-PER",
+        "O",
+        "B-PER",
+        "I-PER"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Aechmea mariae-reginae \", \"type\": \"PER\"}, {\"text\": \"H. Wendland\", \"type\": \"PER\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 2,
+      "predicted_entities": 2
+    },
+    {
+      "index": 4,
+      "dataset_index": 4,
+      "tokens": [
+        "'",
+        "''",
+        "Kocaelispor",
+        "''",
+        "'"
+      ],
+      "gold": [
+        "O",
+        "O",
+        "B-ORG",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"'Kocaelispor'\", \"type\": \"ORG\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 1
+    },
+    {
+      "index": 5,
+      "dataset_index": 5,
+      "tokens": [
+        "Fəaliyyətə",
+        "Arqun",
+        "xanin",
+        "hakimiyyəti",
+        "dönəmində",
+        "başlamışdı",
+        "."
+      ],
+      "gold": [
+        "O",
+        "B-PER",
+        "I-PER",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0
+    },
+    {
+      "index": 6,
+      "dataset_index": 6,
+      "tokens": [
+        "Seylor",
+        "Venera",
+        "onu",
+        "öldürdükdən",
+        "sonra",
+        "Kraliça",
+        "Metariyanın",
+        "gücü",
+        "sayəsində",
+        "yenidən",
+        "dirilir",
+        "."
+      ],
+      "gold": [
+        "B-PER",
+        "I-PER",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Kraliça Metariyanın\", \"type\": \"LOC\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1
+    },
+    {
+      "index": 7,
+      "dataset_index": 7,
+      "tokens": [
+        "+",
+        "Aristotelə",
+        "görə",
+        "hökmranlıq",
+        "sxemi"
+      ],
+      "gold": [
+        "O",
+        "B-PER",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 0
+    },
+    {
+      "index": 8,
+      "dataset_index": 8,
+      "tokens": [
+        "Оsmаnlı",
+        "sultаnı",
+        "III",
+        "Əhməd",
+        "də",
+        "Qızılbаş",
+        "məmləкətindən",
+        "ərаzi",
+        "qоpаrmаq",
+        "məqsədilə",
+        "yürüşə",
+        "hаzırlаşır",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "B-PER",
+        "I-PER",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Osmаnlı sultаnı III Əhmаd\", \"type\": \"PER\"}, {\"text\": \"Qızılbаş məmlаkətindеn\", \"type\": \"LOC\"}, {\"text\": \"Qızılbаş məmlаkət\", \"type\": \"LOC\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 0,
+      "predicted_entities": 3
+    },
+    {
+      "index": 9,
+      "dataset_index": 9,
+      "tokens": [
+        "Osmanlı-İran",
+        "müharibəsi",
+        "(",
+        "1743-1746",
+        ")"
+      ],
+      "gold": [
+        "B-ORG",
+        "I-ORG",
+        "I-ORG",
+        "I-ORG",
+        "I-ORG"
+      ],
+      "pred": [
+        "B-PER",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Osmanlı-İran\", \"type\": \"PER\"}]}",
+      "valid_json": true,
+      "request_error": false,
+      "done_reason": "stop",
+      "truncated": false,
+      "total_ms": 0.0,
+      "aligned_entities": 1,
+      "predicted_entities": 1
+    }
+  ]
+}

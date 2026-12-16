@@ -1,0 +1,79 @@
+{
+  "label": "vllm-7b-fp16",
+  "chosen": {
+    "name": "v2-knn-k16",
+    "prompt": "v2",
+    "shots": "knn",
+    "k": 16,
+    "redirect": false
+  },
+  "chosen_report_name": "v2-knn-k16",
+  "chosen_validation_micro_f1": 0.8764,
+  "candidates": [
+    {
+      "name": "v2-knn-k16-redir",
+      "micro_f1": 0.8764,
+      "ci95": [
+        0.8577,
+        0.8937
+      ]
+    },
+    {
+      "name": "v2-knn-k16",
+      "micro_f1": 0.8764,
+      "ci95": [
+        0.8577,
+        0.8937
+      ]
+    },
+    {
+      "name": "v2-knn-k8-redir",
+      "micro_f1": 0.8665,
+      "ci95": [
+        0.8469,
+        0.8836
+      ]
+    },
+    {
+      "name": "v2-knn-k8",
+      "micro_f1": 0.8665,
+      "ci95": [
+        0.8469,
+        0.8836
+      ]
+    },
+    {
+      "name": "v2-static-k8-redir",
+      "micro_f1": 0.7224,
+      "ci95": [
+        0.6945,
+        0.747
+      ]
+    },
+    {
+      "name": "v2-static-k8",
+      "micro_f1": 0.7209,
+      "ci95": [
+        0.6934,
+        0.7453
+      ]
+    },
+    {
+      "name": "v1-redir",
+      "micro_f1": 0.6542,
+      "ci95": [
+        0.6253,
+        0.681
+      ]
+    },
+    {
+      "name": "v1",
+      "micro_f1": 0.6197,
+      "ci95": [
+        0.5892,
+        0.6475
+      ]
+    }
+  ],
+  "rule": "argmax validation micro-F1, pre-registered"
+}

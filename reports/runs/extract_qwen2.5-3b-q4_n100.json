@@ -1,0 +1,328 @@
+{
+  "model": "qwen2.5-3b-q4",
+  "n_sentences": 100,
+  "schema_validity_rate": 1.0,
+  "micro_f1": 0.2888,
+  "precision": 0.2564,
+  "recall": 0.3306,
+  "per_f1": 0.3368,
+  "org_f1": 0.125,
+  "loc_f1": 0.4186,
+  "avg_latency_ms": 2690.78,
+  "avg_eval_tps": 18.02,
+  "peak_vram_mb": 12,
+  "error_breakdown": {
+    "correct": 40,
+    "wrong_type": 16,
+    "boundary": 23,
+    "boundary_and_type": 13,
+    "missed": 29,
+    "spurious": 39
+  },
+  "xlmr_reference": {
+    "model": "XLM-RoBERTa-base (fine-tuned, az-ner)",
+    "f1": 0.8822,
+    "f1_dedup": 0.8456,
+    "per_f1": 0.8826,
+    "org_f1": 0.8552,
+    "loc_f1": 0.9118
+  },
+  "examples": [
+    {
+      "text": "Cənubi Qafqazda ən güclü və hazırlıqlı ordu hesab edilir .",
+      "gold": [
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Qafqazda\", \"type\": \"LOC\"}, {\"text\": \"Cənubi Qafqazda\", \"type\": \"LOC\"}]} "
+    },
+    {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Robert Bosch GmbH",
+      "gold": [
+        "O",
+        "B-ORG",
+        "I-ORG",
+        "I-ORG"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": []} "
+    },
+    {
+      "text": "Sabirkənd ( Şəmkir ) — Azərbaycanın Şəmkir rayonunun inzibati ərazi vahidində kənd .",
+      "gold": [
+        "B-LOC",
+        "I-LOC",
+        "I-LOC",
+        "I-LOC",
+        "O",
+        "B-LOC",
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Azərbaycan\", \"type\": \"LOC\"}, {\"text\": \"Şəmkir rayonunda\", \"type\": \"LOC\"}]} "
+    },
+    {
+      "text": "Onlar Qarışqa-adamı tapıb komandaya cəlb edirlər , skrulların başçısı Kraliça Verankeni öldürməyi qərara alırlar .",
+      "gold": [
+        "O",
+        "B-PER",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "B-PER",
+        "B-ORG",
+        "I-ORG",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PER",
+        "I-PER",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Qarışqa-adamı\", \"type\": \"PER\"}, {\"text\": \"tapıb komandaya\", \"type\": \"ORG\"}, {\"text\": \"Kraliça Verankeni\", \"type\": \"PER\"}]} "
+    },
+    {
+      "text": "Üzeyir Hacıbəyovun `` Şəfqət bacısı '' mahnısının ifası ona uğur qazandırmışdır .",
+      "gold": [
+        "B-ORG",
+        "I-ORG",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "B-PER",
+        "I-PER",
+        "B-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "I-PER",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Üzeyir Hacıbəyov\", \"type\": \"PER\"}, {\"text\": \"`` Şəfqət bacısı '' mahnısının ifası\", \"type\": \"PER\"}]} "
+    },
+    {
+      "text": "Orta illik temperatur Kür 14,5° C ; yüksək dağlıqda isə 0° C-dan aşağıdır .",
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "B-ORG",
+        "I-ORG",
+        "O",
+        "B-PER",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Orta illik\", \"type\": \"ORG\"}, {\"text\": \"Kür\", \"type\": \"PER\"}]} "
+    },
+    {
+      "text": "Venesiya , Osmanlı Dövləti ilə artıq mübarizə apara bilmirdi .",
+      "gold": [
+        "B-LOC",
+        "O",
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "B-PER",
+        "O",
+        "B-ORG",
+        "I-ORG",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Venesiya\", \"type\": \"PER\"}, {\"text\": \"Osmanlı Dövləti\", \"type\": \"ORG\"}]} "
+    },
+    {
+      "text": "Ordan da qaçaraq bir gəmi ilə Odessaya gəlmişdi .",
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Odessaya\", \"type\": \"LOC\"}]} "
+    },
+    {
+      "text": "Gəmi istismardan çıxarıldıqdan sonra Sumqayıt sahilində saxlanılmış , iaşə obyekti kimi istifadə olunmuşdur .",
+      "gold": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "pred": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-LOC",
+        "I-LOC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "raw": "{\"entities\": [{\"text\": \"Sumqayıt sahilində\", \"type\": \"LOC\"}]} "
+    },
+    {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Azərbaycan Dəmir Yolları Qapalı Səhmdar Cəmiyyəti",
+      "gold": [
+        "O",
+        "B-ORG",
+        "I-ORG",
+        "I-ORG",
+        "I-ORG",
+        "I-ORG",
+        "I-ORG"
+      ],
+      "pred": [
+        "O",
+        "B-LOC",
+        "B-ORG",
+        "I-ORG",
+        "B-LOC",
+        "I-LOC",
+        "O"
+      ],
+      "raw": "{ \"entities\": [ {\"text\": \"Azərbaycan\", \"type\": \"LOC\"}, {\"text\": \"Dəmir Yolları\", \"type\": \"ORG\"}, {\"text\": \"Qapalı Səhmdar\", \"type\": \"LOC\"}]} "
+    }
+  ]
+}

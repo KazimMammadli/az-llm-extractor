@@ -1,0 +1,7 @@
+{
+  "vllm-3b-fp16:validation": 0,
+  "vllm-3b-fp16:test": 0,
+  "vllm-7b-fp16:test": 0,
+  "determinism_7b_v2_knn_k16_f1_matches_0.8592": true,
+  "verify_predictions": 0
+}

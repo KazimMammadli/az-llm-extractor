@@ -1,0 +1,125 @@
+{
+  "label": "vllm-3b-fp16",
+  "objective": "fp_constrained",
+  "baseline": {
+    "name": "v2-knn",
+    "micro_f1": 0.8192,
+    "false_positive_sentence_rate": 0.6082
+  },
+  "f1_margin": 0.01,
+  "f1_floor": 0.8092,
+  "chosen": {
+    "name": "v3-knn_mixed",
+    "prompt": "v3",
+    "shots": "knn_mixed",
+    "k": 8,
+    "redirect": false
+  },
+  "chosen_report_name": "v3-knn_mixed",
+  "chosen_validation_micro_f1": 0.8243,
+  "chosen_false_positive_sentence_rate": 0.3878,
+  "candidates": [
+    {
+      "name": "v3-knn_mixed",
+      "config": {
+        "name": "v3-knn_mixed",
+        "prompt": "v3",
+        "shots": "knn_mixed",
+        "k": 8,
+        "n_shots": 8
+      },
+      "wikiann_report": "extract_vllm-3b-fp16-v3-knn_mixed_validation_n1000.json",
+      "negatives_report": "extract_vllm-3b-fp16-v3-knn_mixed_neg-validation_n245.json",
+      "micro_f1": 0.8243,
+      "ci95": [
+        0.8027,
+        0.8453
+      ],
+      "false_positive_sentence_rate": 0.3878,
+      "false_positive_sentence_rate_ci95": [
+        0.3289,
+        0.4501
+      ],
+      "false_positive_entities_per_sentence": 0.4735,
+      "n_shots": 8,
+      "eligible": true
+    },
+    {
+      "name": "v3-knn",
+      "config": {
+        "name": "v3-knn",
+        "prompt": "v3",
+        "shots": "knn",
+        "k": 8,
+        "n_shots": 8
+      },
+      "wikiann_report": "extract_vllm-3b-fp16-v3-knn_validation_n1000.json",
+      "negatives_report": "extract_vllm-3b-fp16-v3-knn_neg-validation_n245.json",
+      "micro_f1": 0.8212,
+      "ci95": [
+        0.7977,
+        0.8422
+      ],
+      "false_positive_sentence_rate": 0.5061,
+      "false_positive_sentence_rate_ci95": [
+        0.4439,
+        0.5681
+      ],
+      "false_positive_entities_per_sentence": 0.6327,
+      "n_shots": 8,
+      "eligible": true
+    },
+    {
+      "name": "v3-knn_plus_neg",
+      "config": {
+        "name": "v3-knn_plus_neg",
+        "prompt": "v3",
+        "shots": "knn_plus_neg",
+        "k": 8,
+        "n_shots": 8
+      },
+      "wikiann_report": "extract_vllm-3b-fp16-v3-knn_plus_neg_validation_n1000.json",
+      "negatives_report": "extract_vllm-3b-fp16-v3-knn_plus_neg_neg-validation_n245.json",
+      "micro_f1": 0.8265,
+      "ci95": [
+        0.8046,
+        0.8464
+      ],
+      "false_positive_sentence_rate": 0.5102,
+      "false_positive_sentence_rate_ci95": [
+        0.4479,
+        0.5722
+      ],
+      "false_positive_entities_per_sentence": 0.6367,
+      "n_shots": 8,
+      "eligible": true
+    },
+    {
+      "name": "v2-knn",
+      "config": {
+        "name": "v2-knn",
+        "prompt": "v2",
+        "shots": "knn",
+        "k": 8,
+        "n_shots": 8
+      },
+      "wikiann_report": "extract_vllm-3b-fp16-v2-knn_validation_n1000.json",
+      "negatives_report": "extract_vllm-3b-fp16-v2-knn_neg-validation_n245.json",
+      "micro_f1": 0.8192,
+      "ci95": [
+        0.7965,
+        0.84
+      ],
+      "false_positive_sentence_rate": 0.6082,
+      "false_positive_sentence_rate_ci95": [
+        0.5458,
+        0.6672
+      ],
+      "false_positive_entities_per_sentence": 0.7429,
+      "n_shots": 8,
+      "eligible": true
+    }
+  ],
+  "skipped": [],
+  "rule": "fp_constrained (pre-registered): among configs with a WikiANN validation report and a negatives-validation report, choose the lowest false_positive_sentence_rate on the negatives validation set subject to WikiANN validation micro-F1 (no-redirect report) >= baseline micro-F1 - 0.01 (baseline = the config named exactly 'v2-knn'); ties -> higher WikiANN validation micro-F1, then fewer shots, then config name."
+}

@@ -1,0 +1,50 @@
+{
+  "ollama": [
+    {
+      "runtime": "ollama",
+      "model": "qwen2.5-3b-q4",
+      "num_ctx": 1024,
+      "prompt_tokens": 66,
+      "completion_tokens": 128,
+      "prompt_tps": 1138.7,
+      "eval_tps": 17.62,
+      "total_ms": 7531.55,
+      "vram_mb": 12
+    },
+    {
+      "runtime": "ollama",
+      "model": "qwen2.5-3b-q4",
+      "num_ctx": 2048,
+      "prompt_tokens": 66,
+      "completion_tokens": 128,
+      "prompt_tps": 1144.4,
+      "eval_tps": 17.2,
+      "total_ms": 7712.43,
+      "vram_mb": 12
+    },
+    {
+      "runtime": "ollama",
+      "model": "qwen2.5-3b-q4",
+      "num_ctx": 4096,
+      "prompt_tokens": 66,
+      "completion_tokens": 128,
+      "prompt_tps": 1093.16,
+      "eval_tps": 16.76,
+      "total_ms": 7916.78,
+      "vram_mb": 12
+    },
+    {
+      "runtime": "ollama",
+      "model": "qwen2.5-3b-q4",
+      "num_ctx": 8192,
+      "prompt_tokens": 66,
+      "completion_tokens": 128,
+      "prompt_tps": 1037.72,
+      "eval_tps": 17.42,
+      "total_ms": 7622.44,
+      "vram_mb": 12
+    }
+  ],
+  "llamacpp": {},
+  "llamacpp_py": []
+}

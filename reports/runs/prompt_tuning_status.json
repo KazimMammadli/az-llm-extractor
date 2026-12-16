@@ -1,0 +1,7 @@
+{
+  "vllm-7b-fp16:validation": 0,
+  "vllm-7b-fp16:test": 0,
+  "vllm-3b-fp16:test": 0,
+  "vllm-7b-awq:test": 0,
+  "verify_predictions": 0
+}

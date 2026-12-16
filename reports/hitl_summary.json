@@ -1,0 +1,55 @@
+{
+  "model": "qwen2.5-3b-q4",
+  "n_sentences": 50,
+  "micro_f1": 0.2917,
+  "micro_f1_ci95": [
+    0.1806,
+    0.4
+  ],
+  "total_gold_spans": 61,
+  "total_pred_spans": 83,
+  "span_acceptance_rate": 0.253,
+  "gold_recall_exact": 0.3443,
+  "error_breakdown": {
+    "correct": 21,
+    "wrong_type": 10,
+    "boundary": 15,
+    "boundary_and_type": 4,
+    "missed": 11,
+    "spurious": 33
+  },
+  "pred_error_breakdown": {
+    "correct": 21,
+    "wrong_type": 10,
+    "boundary": 15,
+    "boundary_and_type": 4,
+    "spurious": 33
+  },
+  "estimated_manual_seconds": 488.0,
+  "estimated_hitl_seconds": 429.5,
+  "estimated_time_saved_pct": 12.0,
+  "sensitivity": [
+    {
+      "review_fix_sec": 3.0,
+      "estimated_hitl_seconds": 305.5,
+      "estimated_time_saved_pct": 37.4
+    },
+    {
+      "review_fix_sec": 5.0,
+      "estimated_hitl_seconds": 429.5,
+      "estimated_time_saved_pct": 12.0
+    },
+    {
+      "review_fix_sec": 6.0,
+      "estimated_hitl_seconds": 491.5,
+      "estimated_time_saved_pct": -0.7
+    },
+    {
+      "review_fix_sec": 8.0,
+      "estimated_hitl_seconds": 615.5,
+      "estimated_time_saved_pct": -26.1
+    }
+  ],
+  "timing_assumption_note": "Assumed timings (8.0s manual/span, 1.5s accept, 5.0s fix); not a timed human study.",
+  "avg_llm_prelabel_ms": 2801.75
+}

@@ -1,0 +1,222 @@
+{
+  "purpose": "entity-free Azerbaijani sentences for measuring false positives (see src/negatives.py)",
+  "source": {
+    "dataset": "wikimedia/wikipedia",
+    "config": "20231101.az",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "split": "train",
+    "license": "CC BY-SA 3.0 / GFDL (Wikipedia text)",
+    "offline_jsonl": null,
+    "datasets_version": "5.0.1",
+    "access": "HF datasets streaming, first articles in file order (ids ascending)"
+  },
+  "synthetic_handwritten": {
+    "n_total": 90,
+    "topics": {
+      "weather": 9,
+      "food": 9,
+      "work": 9,
+      "family": 9,
+      "feelings": 9,
+      "time": 9,
+      "shopping": 9,
+      "study": 9,
+      "home": 9,
+      "health": 9
+    },
+    "note": "written by the author; no person/place/organization/brand names; evaluation-only (not in the pool)"
+  },
+  "seed": 42,
+  "params": {
+    "max_articles": 30000,
+    "target_eligible": 12000,
+    "tokens": [
+      5,
+      25
+    ],
+    "first_token_min_lower_ratio": 0.5,
+    "max_sentences_per_article": 2,
+    "sizes_wiki": {
+      "pool": 3000,
+      "validation": 200,
+      "test": 200
+    },
+    "sizes_synthetic": {
+      "validation": 45,
+      "test": 45
+    }
+  },
+  "articles_scanned": 14000,
+  "filter_funnel": [
+    {
+      "step": "sentences_split",
+      "remaining": 628658
+    },
+    {
+      "step": "length_5_25",
+      "remaining": 382591,
+      "rejected_here": 246067
+    },
+    {
+      "step": "brackets_quotes_urls_symbols",
+      "remaining": 271050,
+      "rejected_here": 111541
+    },
+    {
+      "step": "terminal_punct_shape",
+      "remaining": 214509,
+      "rejected_here": 56541
+    },
+    {
+      "step": "non_latin_or_mixed_script",
+      "remaining": 213787,
+      "rejected_here": 722
+    },
+    {
+      "step": "proper_name_capitals",
+      "remaining": 91632,
+      "rejected_here": 122155
+    },
+    {
+      "step": "first_token_rule",
+      "remaining": 74422,
+      "rejected_here": 17210
+    },
+    {
+      "step": "duplicate_text",
+      "remaining": 72506,
+      "rejected_here": 1916
+    },
+    {
+      "step": "in_wikiann",
+      "remaining": 72484,
+      "rejected_here": 22
+    },
+    {
+      "step": "article_disjoint_seeded_sample",
+      "remaining": 3400
+    }
+  ],
+  "eligible_sentences": 72484,
+  "eligible_articles": 7437,
+  "distinct_accepted_first_tokens": 12616,
+  "top20_accepted_first_tokens": [
+    [
+      "Bu",
+      6608
+    ],
+    [
+      "O",
+      2120
+    ],
+    [
+      "Onun",
+      1229
+    ],
+    [
+      "Lakin",
+      1039
+    ],
+    [
+      "Burada",
+      981
+    ],
+    [
+      "Bir",
+      872
+    ],
+    [
+      "Hər",
+      681
+    ],
+    [
+      "Onlar",
+      670
+    ],
+    [
+      "Belə",
+      603
+    ],
+    [
+      "Bundan",
+      562
+    ],
+    [
+      "Ancaq",
+      514
+    ],
+    [
+      "Buna",
+      500
+    ],
+    [
+      "Həmin",
+      460
+    ],
+    [
+      "Onların",
+      450
+    ],
+    [
+      "Bütün",
+      370
+    ],
+    [
+      "Bununla",
+      356
+    ],
+    [
+      "Bunun",
+      343
+    ],
+    [
+      "Bəzi",
+      320
+    ],
+    [
+      "Çünki",
+      306
+    ],
+    [
+      "Ona",
+      300
+    ]
+  ],
+  "wikiann_excluded_texts_from": {
+    "counts": {
+      "train": 10000,
+      "validation": 1000,
+      "test": 1000
+    },
+    "sha256": {
+      "test": "34b0e6ac2de82beb730b2e8734b8f7eb43cddc535666cb81242e34b7a23473a1",
+      "validation": "2ae4aab02306d4cdab6686470de5cef0c3058492c33db33dbc855146fe24b9f4",
+      "train": "c8fc9b6970c67ae4df54096113d1e16ea15b8fb6287777465dbe8019a2233211"
+    }
+  },
+  "files": {
+    "pool": {
+      "file": "az_negatives_pool.jsonl",
+      "sha256": "c92c2065b8748890e56a5c03ffeec06eeaa2a3f0c59d648b9194f9c187bf3b2c",
+      "n": 3000,
+      "n_wiki": 3000,
+      "n_synthetic_handwritten": 0
+    },
+    "validation": {
+      "file": "az_negatives_validation.jsonl",
+      "sha256": "cfcd5e609a0ab73600cb82fb8c4509c7fcd75b572e9adc9ae3af569aa5d138eb",
+      "n": 245,
+      "n_wiki": 200,
+      "n_synthetic_handwritten": 45
+    },
+    "test": {
+      "file": "az_negatives_test.jsonl",
+      "sha256": "9870bd2286565758b829ad757bdf5df7c947791b81671381e8e6a30c7df908a5",
+      "n": 245,
+      "n_wiki": 200,
+      "n_synthetic_handwritten": 45
+    }
+  },
+  "disjointness": "splits are disjoint by sentence text (case-insensitive) and by source article; none of the texts occurs in WikiANN train/validation/test",
+  "audit": "reports/negatives_audit.md (manual LLM-judgement noise estimate, not ground truth)"
+}

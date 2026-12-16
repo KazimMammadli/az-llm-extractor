@@ -1,0 +1,5 @@
+{
+  "vllm-qwen2.5-3b-fp16": 0,
+  "vllm-qwen2.5-7b-fp16": 0,
+  "vllm-qwen2.5-7b-awq": 0
+}

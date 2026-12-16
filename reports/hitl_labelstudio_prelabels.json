@@ -1,0 +1,1809 @@
+[
+  {
+    "id": 1,
+    "data": {
+      "text": "Üzeyir Hacıbəyovun `` Şəfqət bacısı '' mahnısının ifası ona uğur qazandırmışdır ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 18,
+              "text": "Üzeyir Hacıbəyovun",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 19,
+              "end": 55,
+              "text": "`` Şəfqət bacısı '' mahnısının ifası",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "data": {
+      "text": "Ordan da qaçaraq bir gəmi ilə Odessaya gəlmişdi ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 30,
+              "end": 38,
+              "text": "Odessaya",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "data": {
+      "text": "Gəmi istismardan çıxarıldıqdan sonra Sumqayıt sahilində saxlanılmış , iaşə obyekti kimi istifadə olunmuşdur ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 37,
+              "end": 55,
+              "text": "Sumqayıt sahilində",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "data": {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Azərbaycan Dəmir Yolları Qapalı Səhmdar Cəmiyyəti"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 18,
+              "end": 28,
+              "text": "Azərbaycan",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 29,
+              "end": 42,
+              "text": "Dəmir Yolları",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_2",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 43,
+              "end": 57,
+              "text": "Qapalı Səhmdar",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "data": {
+      "text": "Azərbaycan milli futbol komandasının oyunçusu ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": []
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "data": {
+      "text": "Azərbaycan Respublikasının Milli Məclisi"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": []
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "data": {
+      "text": "Aechmea mutica '' L.B ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 14,
+              "text": "Aechmea mutica",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "data": {
+      "text": "' '' Yaunde '' '"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 5,
+              "end": 11,
+              "text": "Yaunde",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "data": {
+      "text": "Buranı bitirdikdən sonra Kiyevə köçüb ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": []
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "data": {
+      "text": "Ukrayna əsilli Azərbaycanlı sərbəst güləşçidir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 7,
+              "text": "Ukrayna",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 15,
+              "end": 27,
+              "text": "Azərbaycanlı",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "data": {
+      "text": "Stark və Yinsen gizli şəkildə qaçmaq planı qururlar ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 5,
+              "text": "Stark",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 9,
+              "end": 15,
+              "text": "Yinsen",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "data": {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Alatoran ( film musiqisi )"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 18,
+              "end": 26,
+              "text": "Alatoran",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 29,
+              "end": 42,
+              "text": "film musiqisi",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "data": {
+      "text": "Salyan və Neftçala rayonlarının ərazisində ərazisində mövcud olmuşdur ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 42,
+              "text": "Salyan və Neftçala rayonlarının ərazisində",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 54,
+              "end": 69,
+              "text": "mövcud olmuşdur",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "data": {
+      "text": "Cavanşir də bu nəsildən idi ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": []
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "data": {
+      "text": "Kərim Ənsarifərd — futbolçu ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 16,
+              "text": "Kərim Ənsarifərd",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 19,
+              "end": 27,
+              "text": "futbolçu",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "data": {
+      "text": "Şiraz əhalisi demokratların başçılığı ilə məscidlərə matəm mərasimi təşkil etdilər ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 5,
+              "text": "Şiraz",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 14,
+              "end": 37,
+              "text": "demokratların başçılığı",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "data": {
+      "text": "Qafqazın 5 verstlik xəritəsində qeyd edilmişdir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 8,
+              "text": "Qafqazın",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 9,
+              "end": 31,
+              "text": "5 verstlik xəritəsində",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "data": {
+      "text": "Artıq 60-cı illərdən lizinq əməliyyatları Asiya qitəsində də öz inkişafını tapıb ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 21,
+              "end": 41,
+              "text": "lizinq əməliyyatları",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 42,
+              "end": 57,
+              "text": "Asiya qitəsində",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "data": {
+      "text": "Azərbaycanda və İraqda hakimiyyətdən əl çəkməsi haqqinda ondan yazılı iltizam alındı və ertəsi gün öldürüldü ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 12,
+              "text": "Azərbaycanda",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 16,
+              "end": 22,
+              "text": "İraqda",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "data": {
+      "text": "Azərbaycan çox qədim zamanlardan öz təbii sərvətləri ilə dünyanın diqqətini cəlb etmişdir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": []
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "data": {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Zareçye Odintsova QVK"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 36,
+              "end": 39,
+              "text": "QVK",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "data": {
+      "text": "Təsis qurultayının açılışında prezident İlham Əliyevin qurultay iştirakçılarına təbrik məktubu oxunmuşdur ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 30,
+              "end": 39,
+              "text": "prezident",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "data": {
+      "text": "Bu məğlubiyyətdən sonra Tardu xaqan zəiflədi ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 3,
+              "end": 23,
+              "text": "məğlubiyyətdən sonra",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 24,
+              "end": 35,
+              "text": "Tardu xaqan",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "data": {
+      "text": "Аzərbаycаndа ilk prоfessiоnаl xоr mədəniyyətinin bаnisi dаhi Üzeyir Hacıbəyov оlub ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 61,
+              "end": 77,
+              "text": "Üzeyir Hacıbəyov",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "data": {
+      "text": "Burada Həsən ibn Əlinin nəslindən olan bir şəxsin , həmçinin Zeynülabidin]]in və Musa əl-Kazımın oğullarının qəbri yerləşir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 7,
+              "end": 49,
+              "text": "Həsən ibn Əlinin nəslindən olan bir şəxsin",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 61,
+              "end": 77,
+              "text": "Zeynülabidin]]in",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_2",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 81,
+              "end": 123,
+              "text": "Musa əl-Kazımın oğullarının qəbri yerləşir",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "data": {
+      "text": "Malta cəngavərləri Sultan Süleyman Qanuninin hucum planını öyrənən kimi sürətli şəkildə hazılıqlara başlamışdılar ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 18,
+              "text": "Malta cəngavərləri",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 19,
+              "end": 34,
+              "text": "Sultan Süleyman",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "data": {
+      "text": "Uzun müddət işlədiyi Mançester Universitetində xatirəsinə bir bina tikilmişdir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 21,
+              "end": 46,
+              "text": "Mançester Universitetində",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "data": {
+      "text": "Sağ qalan məhbusların bir qismi piyada olaraq Vorkutaya göndərilir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 31,
+              "text": "Sağ qalan məhbusların bir qismi",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 46,
+              "end": 55,
+              "text": "Vorkutaya",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "data": {
+      "text": "Firidun bəy Köçərli"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 7,
+              "text": "Firidun",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 8,
+              "end": 11,
+              "text": "bəy",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_2",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 12,
+              "end": 19,
+              "text": "Köçərli",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "data": {
+      "text": "Bəşşar əl-Əsədi devirmək və bu yolla öz ideoloji məqsədlərini uyğulamaq və yaymaq istəyir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 15,
+              "text": "Bəşşar əl-Əsədi",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "data": {
+      "text": "Ölümündən sonra evi dul xanımı tərəfindən Tbilisi Dövlət Universitetinə satılmışdır ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 42,
+              "end": 71,
+              "text": "Tbilisi Dövlət Universitetinə",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "data": {
+      "text": "2007-2012-ci illərdə Azərbaycan Respublikası Dövlət Miqrasiya Xidmətinin rəisi vəzifəsində çalışmışdır ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 21,
+              "end": 31,
+              "text": "Azərbaycan",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 45,
+              "end": 72,
+              "text": "Dövlət Miqrasiya Xidmətinin",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "data": {
+      "text": "'' Salvia arizonica '' A ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 3,
+              "end": 19,
+              "text": "Salvia arizonica",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 23,
+              "end": 24,
+              "text": "A",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "data": {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Eçara ( Cəlilabad )"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 17,
+              "text": "İSTİQAMƏTLƏNDİRMƏ",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 18,
+              "end": 23,
+              "text": "Eçara",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_2",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 26,
+              "end": 35,
+              "text": "Cəlilabad",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "data": {
+      "text": "Bu əfsanədə Osirisin adı beləki çəkilmir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 12,
+              "end": 20,
+              "text": "Osirisin",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "data": {
+      "text": "Fələstin bazalarında hazırlıq keçən mindən artıq döyüşçüsü vardır ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 20,
+              "text": "Fələstin bazalarında",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 36,
+              "end": 48,
+              "text": "mindən artıq",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "data": {
+      "text": "Azərbaycan Dövlət İqtisad Universiteti"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 10,
+              "text": "Azərbaycan",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 11,
+              "end": 38,
+              "text": "Dövlət İqtisad Universiteti",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "data": {
+      "text": "' '' Boqorodiçk '' ' — Rusiya Federasiyasında yerləşən şəhər Tula vilayətinə daxildir"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 23,
+              "end": 45,
+              "text": "Rusiya Federasiyasında",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "data": {
+      "text": "Bu universitet Zərifə Əliyevanın adını daşıyır ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 3,
+              "end": 14,
+              "text": "universitet",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 15,
+              "end": 32,
+              "text": "Zərifə Əliyevanın",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "data": {
+      "text": "İSTİQAMƏTLƏNDİRMƏ Humus ( yemək )"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 18,
+              "end": 23,
+              "text": "Humus",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 26,
+              "end": 31,
+              "text": "yemək",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "data": {
+      "text": "Həvarilərin vəzlərində esxatologiya mühüm yer tutur ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 22,
+              "text": "Həvarilərin vəzlərində",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 23,
+              "end": 35,
+              "text": "esxatologiya",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "data": {
+      "text": "Redaktoru və müəllifi Cəlil Məmmədquluzadə olub ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 9,
+              "text": "Redaktoru",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 13,
+              "end": 21,
+              "text": "müəllifi",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_2",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 22,
+              "end": 42,
+              "text": "Cəlil Məmmədquluzadə",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "data": {
+      "text": "' '' İspaniya La Liqası '' '"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 5,
+              "end": 13,
+              "text": "İspaniya",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 14,
+              "end": 23,
+              "text": "La Liqası",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "data": {
+      "text": "Bu iddialar Antarktika haqqında konvensiyaya əsasən dondurulmuşdur ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 12,
+              "end": 22,
+              "text": "Antarktika",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 52,
+              "end": 66,
+              "text": "dondurulmuşdur",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "data": {
+      "text": "Hətta Aristotelin də iştirakı barədə fikir var ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 21,
+              "end": 29,
+              "text": "iştirakı",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 30,
+              "end": 36,
+              "text": "barədə",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "data": {
+      "text": "Sultan Süleyman Qanuni V Karlı zəiflətmək üçün təklifi qəbul etmişdir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 22,
+              "text": "Sultan Süleyman Qanuni",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 23,
+              "end": 30,
+              "text": "V Karlı",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "data": {
+      "text": "Beynəlxalq Qırmızı Xaç və Qırmızı Aypara Hərəkatı"
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 11,
+              "end": 22,
+              "text": "Qırmızı Xaç",
+              "labels": [
+                "ORG"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 26,
+              "end": 40,
+              "text": "Qırmızı Aypara",
+              "labels": [
+                "ORG"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "data": {
+      "text": "Nəsimi ( Biləsuvar ) — Azərbaycanın Biləsuvar rayonunda kənd ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 23,
+              "end": 35,
+              "text": "Azərbaycanın",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 36,
+              "end": 55,
+              "text": "Biləsuvar rayonunda",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "data": {
+      "text": "Amma bu yer Şahingözün böyüdüyü yer idi və Qarışqa-adam ilə Şahingöz onun planlarını yenidən dayandırmışdılar ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 43,
+              "end": 55,
+              "text": "Qarışqa-adam",
+              "labels": [
+                "PER"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 60,
+              "end": 68,
+              "text": "Şahingöz",
+              "labels": [
+                "PER"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "data": {
+      "text": "Azərbaycanın qərb zonasında buna `` ' '' çarqat '' ' '' da deyilir ."
+    },
+    "predictions": [
+      {
+        "model_version": "qwen2.5-3b-q4",
+        "result": [
+          {
+            "id": "pre_0",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 0,
+              "end": 12,
+              "text": "Azərbaycanın",
+              "labels": [
+                "LOC"
+              ]
+            }
+          },
+          {
+            "id": "pre_1",
+            "from_name": "label",
+            "to_name": "text",
+            "type": "labels",
+            "value": {
+              "start": 13,
+              "end": 27,
+              "text": "qərb zonasında",
+              "labels": [
+                "LOC"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
