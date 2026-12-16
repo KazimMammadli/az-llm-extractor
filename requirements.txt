@@ -1,0 +1,5 @@
+datasets>=3.0
+httpx>=0.27
+pydantic>=2.0
+scikit-learn>=1.5
+seqeval>=1.2

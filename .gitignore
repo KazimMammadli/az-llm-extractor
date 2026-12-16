@@ -1,0 +1,63 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments & JS dependencies
+.venv/
+venv/
+env/
+.conda/
+node_modules/
+
+# Environment variables, secrets & certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+kaggle.json
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs, temporary & cache files
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Models, datasets, databases & media artifacts (large / reproducible locally)
+models/
+data/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.db
+*.sqlite
+*.sqlite3
+reports/*.csv
+mlruns/
+mlflow.db
+docs/demo/*.mp4
+docs/demo/

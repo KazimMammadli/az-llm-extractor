@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "az-llm-extractor"
+version = "0.1.0"
+description = "Guided-JSON structured NER extraction, vLLM/Ollama benchmarking, and HITL pre-labeling for Azerbaijani."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Kazim Mammadli" },
+]
+keywords = ["nlp", "ner", "azerbaijani", "llm", "structured-extraction", "vllm", "ollama", "hitl"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+  "datasets>=3.0",
+  "httpx>=0.27",
+  "pydantic>=2.0",
+  "scikit-learn>=1.5",
+  "seqeval>=1.2",
+]
+
+[project.optional-dependencies]
+service = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+gpu = [
+  "llama-cpp-python>=0.3.0",
+  "vllm==0.14.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = ["models", "data", "notebooks", "reports"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W"]
+ignore = ["E701", "E702", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+# Kaggle kernels set environment variables / pip-install packages before importing them.
+"kaggle/**" = ["E402"]
