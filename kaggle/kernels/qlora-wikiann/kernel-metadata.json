@@ -1,6 +1,6 @@
 {
-  "id": "YOUR_KAGGLE_USERNAME/az-llm-qlora-train",
-  "title": "az-llm-qlora-train",
+  "id": "YOUR_KAGGLE_USERNAME/az-llm-qlora-wikiann",
+  "title": "az-llm-qlora-wikiann",
   "code_file": "run.py",
   "language": "python",
   "kernel_type": "script",
@@ -9,7 +9,7 @@
   "enable_tpu": false,
   "enable_internet": true,
   "dataset_sources": [
-    "YOUR_KAGGLE_USERNAME/az-llm-qlora-src"
+    "YOUR_KAGGLE_USERNAME/az-llm-qlora-wikiann-src"
   ],
   "competition_sources": [],
   "kernel_sources": []

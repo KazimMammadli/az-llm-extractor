@@ -11,6 +11,6 @@
   "dataset_sources": [],
   "competition_sources": [],
   "kernel_sources": [
-    "YOUR_KAGGLE_USERNAME/az-llm-qlora-train"
+    "YOUR_KAGGLE_USERNAME/az-llm-qlora-wikiann"
   ]
 }

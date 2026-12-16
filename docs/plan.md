@@ -11,7 +11,7 @@ Goals of az-llm-extractor and where each one stands. Evidence for every "Done" i
 | 5 | Human-in-the-loop pre-labels for Label Studio with an explicit time-saving model | Done (model only) | 50 sentences; timings are assumptions, no timed study ([section 7](results.md#7-human-in-the-loop-pre-labels)) |
 | 6 | Cloud serving benchmark: 7B FP16 vs AWQ, continuous batching on Kaggle 2x T4 | Done | [section 8](results.md#8-local-cpu-runs-and-vllm-throughput) |
 | 7 | FastAPI + Docker demo with Ollama (CPU) or any OpenAI-compatible vLLM backend | Done | `docker compose up --build`; CPU model is weaker than the vLLM results |
-| 8 | QLoRA fine-tune of Qwen2.5-3B compared with prompting | Done | WikiANN test F1 0.8371 [0.815, 0.8563], gold test F1 0.8791 [0.866, 0.8915], FP rate 0.0163; weights not released ([section 6](results.md#6-qlora-fine-tune-of-qwen25-3b)) |
+| 8 | QLoRA fine-tune of Qwen2.5-3B compared with prompting | Done | WikiANN fine-tune: test F1 0.879 [0.8598, 0.898], FP rate 0.0286; two-mode run: gold test F1 0.8791 [0.866, 0.8915], WikiANN 0.8371, FP rate 0.0163; weights not released ([section 6](results.md#6-qlora-fine-tune-of-qwen25-3b)) |
 | 9 | Reproducibility: every reported number re-derivable from saved predictions | Done | `python -m src.verify_predictions reports/runs/extract_vllm-*.json` passes for all 86 vLLM reports |
 | 10 | Local GPU (RTX 3060 6 GB) and llama.cpp CUDA benchmarks | Not done | The local Ollama and llama.cpp packages had no CUDA backend |
 | 11 | Local GGUF quantization comparison (Q4_K_M, Q5_K_M, Q8_0) | Not done | Q5_K_M and Q8_0 downloads were cancelled; only Q4_K_M ran, on CPU |

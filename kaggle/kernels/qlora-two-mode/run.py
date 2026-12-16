@@ -1,4 +1,6 @@
-"""Kaggle GPU runner: QLoRA fine-tune of Qwen2.5-3B-Instruct with two annotation modes, evaluation, Q4_K_M GGUF.
+"""Kaggle GPU kernel: QLoRA fine-tune of Qwen2.5-3B-Instruct with two annotation modes, evaluation, Q4_K_M GGUF.
+
+Reads the source dataset built by `python kaggle/build_qlora_dataset.py <out> --variant two-mode`.
 
 The training corpus (data/qlora/train_mixed.jsonl) mixes two prompt modes, stored per row and put in the user prompt:
 GOLD (gold-style annotation) and WIKIANN (WikiANN-style annotation).
@@ -33,7 +35,7 @@ subprocess.run(
 
 if IS_KAGGLE:
     hits = sorted(Path("/kaggle/input").glob("**/data/qlora/train_mixed.jsonl"))
-    assert hits, "az-llm-qlora-src dataset not found (no data/qlora/train_mixed.jsonl under /kaggle/input)"
+    assert hits, "az-llm-qlora-two-mode-src dataset not found (no data/qlora/train_mixed.jsonl under /kaggle/input)"
     DS = hits[0].parent.parent.parent
 else:
     DS = Path("/content/work_qlora")
@@ -365,7 +367,7 @@ if not IS_KAGGLE:
     kaggle_user = os.environ.get("KAGGLE_USERNAME")
     if not kaggle_user:
         raise SystemExit("Set the KAGGLE_USERNAME environment variable to push the output dataset to Kaggle.")
-    meta = {"title": "az-llm-qlora-out", "id": f"{kaggle_user}/az-llm-qlora-out", "licenses": [{"name": "other"}], "isPrivate": True}
+    meta = {"title": "az-llm-qlora-two-mode-out", "id": f"{kaggle_user}/az-llm-qlora-two-mode-out", "licenses": [{"name": "other"}], "isPrivate": True}
     (OUT / "dataset-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     r = subprocess.run(["kaggle", "datasets", "create", "-p", str(OUT), "--dir-mode", "zip"], capture_output=True, text=True)
     if r.returncode != 0:

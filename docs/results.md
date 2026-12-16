@@ -34,7 +34,9 @@ Every number below is copied from a file in `reports/`; raw per-run reports and 
 | Qwen2.5-7B FP16, first 2-shot prompt (v1) | 0.6096 [0.5815, 0.6386] | not measured |
 | Qwen2.5-7B FP16, v3 + knn_mixed (k=16) + lowercase filter | 0.8611 [0.8414, 0.8809] | 0.0531 (13/245) |
 | Qwen2.5-14B AWQ, same + tau=0.97 (selected on validation) | 0.8563 [0.8356, 0.8757] | 0.0327 (8/245) |
-| Qwen2.5-3B QLoRA fine-tune | 0.8371 [0.815, 0.8563] | 0.0163 (4/245) |
+| Qwen2.5-3B FP16, v3 + knn_mixed (k=8) + lowercase filter | 0.8230 [0.8, 0.8442] | 0.1755 (43/245) |
+| Qwen2.5-3B QLoRA fine-tune on WikiANN train | 0.879 [0.8598, 0.898] | 0.0286 (7/245) |
+| Qwen2.5-3B QLoRA, two annotation modes | 0.8371 [0.815, 0.8563] | 0.0163 (4/245) |
 | Earlier fine-tuned XLM-RoBERTa-base (same WikiANN test) | 0.8822 | not measured |
 
 The 7B row appears in two runs of the same configuration: 0.8608 (first run, used in the lowercase-filter table in section 4) and 0.8611 (second run that also stored logprobs, used in the confidence tables in section 5). The headline uses the second run so that the 7B and 14B rows come from the same pipeline; entity-free FP rate is 0.0531 in both.
@@ -202,27 +204,34 @@ Validation sweeps (tau = 0 is the lowercase filter alone), `reports/runs/conf_sw
 
 ## 6. QLoRA fine-tune of Qwen2.5-3B
 
-A parameter-efficient fine-tune of `Qwen/Qwen2.5-3B-Instruct`, trained on Kaggle with the kernel in this repository. Weights are not released; the corpus builder, training kernel and GGUF export kernel are included.
+Two parameter-efficient fine-tunes of `Qwen/Qwen2.5-3B-Instruct`, trained on a Kaggle T4 GPU with the kernels in this repository. Weights are not released.
 
-### Method (as implemented in the repository)
+Shared setup: 4-bit NF4 base with double quantization, LoRA r=16, alpha=32, dropout 0.05 on all attention and MLP projections, learning rate 2e-4 (cosine), effective batch 16, 8-bit paged AdamW, greedy decoding at evaluation. The target is the same JSON the prompt-based models emit (`{"entities": [...]}`). Every training sentence whose text equals a validation or test sentence (WikiANN, entity-free, and for the two-mode run also gold) is dropped; this is an exact-match filter only.
 
-1. **Corpus** (`scripts/build_qlora_corpus.py`, needs `--gold-dir` = the `data/resplit` folder of [azerbaijani-ner](https://github.com/KazimMammadli/azerbaijani-ner), or the `AZ_NER_GOLD_DIR` environment variable). Two annotation modes, stored per row and written into the user prompt as `[MODE: GOLD]` or `[MODE: WIKIANN]`:
-   - `GOLD` rows: human-corrected gold train sentences from azerbaijani-ner, up to 2,500 entity-free Wikipedia sentences from the negative pool, and synthetic office-style entity-free sentences (headers, roles, memo notes; up to 500 generated, seed 42).
-   - `WIKIANN` rows: WikiANN `az` train (silver labels), 1,000 further entity-free pool sentences and 200 of the synthetic office sentences.
-2. **No evaluation text in training.** Every sentence whose token string equals a gold validation/test, WikiANN validation/test or entity-free validation/test sentence is dropped; a final assertion checks it. This is an exact-match filter only (see the caveat below).
-3. **Supervised fine-tuning** (`kaggle/kernels/qlora-train/run.py`): 4-bit NF4 base with double quantization, LoRA r=16, alpha=32, dropout 0.05 on all attention and MLP projections, learning rate 2e-4 (cosine), effective batch 16, 8-bit paged AdamW, 1 epoch, maximum 384 tokens; the target is the same JSON the prompt-based models emit (`{"entities": [...]}`).
-4. **Validation, then test once.** The adapter is scored on validation (gold-style and WikiANN-style, plus the entity-free set) and then evaluated once on test.
-5. **GGUF export** (`kaggle/kernels/gguf-export/run.py`, CPU kernel): merge the adapter into the base model, convert to GGUF and quantize to `Q4_K_M`.
+Kaggle setup: build the private source dataset with `python kaggle/build_qlora_dataset.py <out-dir> --variant wikiann|two-mode` (set `KAGGLE_USERNAME` or pass `--kaggle-user`), then push the matching kernel; kernel metadata uses `YOUR_KAGGLE_USERNAME` placeholders. `kaggle/kernels/gguf-export` merges a trained adapter into the base model and exports a `Q4_K_M` GGUF for Ollama.
 
-Kaggle setup: kernel metadata uses `YOUR_KAGGLE_USERNAME` placeholders; set `KAGGLE_USERNAME` (or pass `--kaggle-user`) when building the private source dataset with `python kaggle/build_qlora_dataset.py <out-dir> --gold-dir <path>`.
+### 6.1 WikiANN fine-tune (`kaggle/kernels/qlora-wikiann`)
 
-### Results
+Training data: WikiANN `az` train (9,005 sentences after exclusion) plus 2,000 entity-free Wikipedia sentences from the negative pool; the user prompt is the plain sentence, as in the prompt-based runs. Two epochs (12,480.5 s); the epoch is picked on validation (micro F1, with a small penalty only if the entity-free FP rate exceeds 5%), then test is run once. Numbers: `reports/qlora_wikiann_eval.json`.
 
-Numbers from `reports/qlora_eval.json` (greedy decoding). Two test sets: the human-corrected gold test split of azerbaijani-ner (n=1,677, gold-style mode) and the same WikiANN `az` test (n=1,000, WikiANN-style mode) and entity-free test (n=245) as the prompt-based rows. Training time on a Kaggle GPU: 11,174.9 s (about 3.1 hours).
+| Split / adapter | Micro F1 (95% CI) | P | R | PER / ORG / LOC F1 | Schema valid | Grounding | Entity-free FP rate (95% CI) |
+|---|---:|---:|---:|---|---:|---:|---:|
+| validation, epoch 1 | 0.8469 | 0.8459 | 0.8478 | 0.8707 / 0.7943 / 0.8625 | 0.999 | 0.991 | 0.0408 [0.0223, 0.0735] |
+| validation, epoch 2 (selected) | 0.8775 | 0.8846 | 0.8706 | 0.8917 / 0.8438 / 0.8887 | 0.999 | 0.9969 | 0.0122 [0.0042, 0.0354] |
+| **test, epoch 2** | **0.879** [0.8598, 0.898] | 0.871 | 0.8872 | 0.8878 / 0.8401 / 0.8993 | 1.0 | 0.9962 | **0.0286** [0.0139, 0.0578] |
+
+Entity-free test: 3 of 200 Wikipedia sentences and 4 of 45 hand-written sentences get a false entity.
+
+### 6.2 Two annotation modes (`kaggle/kernels/qlora-two-mode`)
+
+The azerbaijani-ner gold labels and the WikiANN silver labels follow different conventions, so this run trains on both and tells the model which one to use with `[MODE: GOLD]` or `[MODE: WIKIANN]` in the prompt. Corpus (`scripts/build_qlora_corpus.py`, needs `--gold-dir` = the `data/resplit` folder of [azerbaijani-ner](https://github.com/KazimMammadli/azerbaijani-ner), or `AZ_NER_GOLD_DIR`):
+
+- `GOLD` rows: human-corrected gold train sentences, up to 2,500 entity-free Wikipedia sentences and synthetic office-style entity-free sentences (headers, roles, memo notes; up to 500 generated, seed 42).
+- `WIKIANN` rows: WikiANN `az` train, 1,000 further entity-free pool sentences and 200 of the synthetic office sentences.
+
+One epoch, maximum 384 tokens (11,174.9 s). Validation is reported, then test is run once. Numbers: `reports/qlora_two_mode_eval.json`.
 
 Validation: gold-style F1 0.8813 (n=1,676), WikiANN-style F1 0.8462 (n=1,000), entity-free FP rate 0.0082 [0.0022, 0.0293] (2/245).
-
-Test (run once):
 
 | Test set | Micro F1 (95% CI) | P | R | PER / ORG / LOC F1 | Schema valid | Grounding |
 |---|---:|---:|---:|---|---:|---:|
@@ -231,11 +240,12 @@ Test (run once):
 
 Entity-free test FP rate: **0.0163** [0.0064, 0.0412] (4/245: 2 of 200 Wikipedia sentences, 2 of 45 hand-written sentences).
 
-### How to read the fine-tune result
+### How to read the fine-tune results
 
-- On WikiANN test the 3B fine-tune (0.8371) is below the 7B and 14B prompt-based rows (0.8611, 0.8563) but uses no retrieval pool and no filter at inference time, and has the lowest entity-free FP rate in the headline table (0.0163).
-- On the human-corrected gold test it reaches 0.8791. The azerbaijani-ner encoder (xlm-roberta-large + CRF) reports 0.9211 on its gold test split; ORG is the main gap here (0.6809).
-- WikiANN `test` shares sentence templates with `train` (azerbaijani-ner found 19.1% exact and 44.0% template duplicates, and silver labels reach only 80.5% F1 against human gold). Exclusion in the corpus builder is by exact text only, so WikiANN scores of both kNN prompting and fine-tuning are helped by template overlap (see the [template-similarity table](#template-similarity)).
+- **Same size:** on WikiANN test the WikiANN fine-tune (0.879) is well above 3B prompting (0.8230 with v3 + knn_mixed + lowercase filter) and has about a sixth of its entity-free FP rate (0.0286 against 0.1755).
+- **Larger models:** it is also above the 7B and 14B prompt setups (0.8611, 0.8563), but the CIs overlap, so that difference is not established. It needs no retrieval pool and no filter at inference.
+- **Two modes:** learning the gold convention costs WikiANN F1 (0.8371) but gives 0.8791 on the human-corrected gold test and the lowest entity-free FP rate (0.0163). The azerbaijani-ner encoder (xlm-roberta-large + CRF) reports 0.9211 on its gold test; ORG is the main gap here (0.6809).
+- **Template overlap:** WikiANN `test` shares sentence templates with `train` (azerbaijani-ner found 19.1% exact and 44.0% template duplicates, and silver labels reach only 80.5% F1 against human gold). Exclusion is by exact text only, so WikiANN scores of both kNN prompting and fine-tuning are helped by templates (see the [template-similarity table](#template-similarity)).
 
 ## 7. Human-in-the-loop pre-labels
 
@@ -288,7 +298,7 @@ With a 66-token prompt, `num_ctx` between 1024 and 8192 shows no measurable thro
 
 - **Local 3B Q4, 100 sentences, first prompt** (`reports/runs/extract_qwen2.5-3b-q4_n100.json`): correct 40, wrong_type 16, boundary 23, boundary_and_type 13, missed 29, spurious 39. This breakdown comes from an earlier gold-centric matcher (split or merged predictions could go uncounted), so it is not comparable to the one-to-one breakdowns in sections 2 and 7; strict `seqeval` P/R/F1 are unaffected. The model over-predicts (39 spurious against 40 correct), splits long organization names, and confuses types (for example a place name tagged as a person).
 - **Silver-label noise.** WikiANN labels are partly automatic: for example `"Üzeyir Hacıbəyovun"` is labeled `ORG` in WikiANN while the models predict `PER`. This limits attainable F1 and is why 7B and 14B reach about the same score.
-- **Fine-tune.** ORG is the weakest type for the fine-tune on both test sets (gold 0.6809, WikiANN 0.739; `reports/qlora_eval.json`).
+- **Fine-tunes.** ORG is the weakest type in both runs (WikiANN fine-tune 0.8401 on WikiANN; two-mode run 0.6809 on gold and 0.739 on WikiANN; `reports/qlora_wikiann_eval.json`, `reports/qlora_two_mode_eval.json`).
 
 ## 10. Verification
 

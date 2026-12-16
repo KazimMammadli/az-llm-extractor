@@ -55,8 +55,8 @@ WikiANN az (train / validation / test, cached JSONL: src/data.py)    entity-free
 - Pre-annotations with NFC character offsets, one-to-one comparison with gold, and a time-saving model with assumed timings (8.0 s manual per span, 1.5 s accept, 5.0 s fix, 8.0 s missed) and a fix-time sensitivity table. It is not a timed human study.
 
 ### 3.8 QLoRA fine-tune (`scripts/build_qlora_corpus.py`, `kaggle/build_qlora_dataset.py`, `kaggle/kernels/`)
-- Corpus builder: gold re-split train sentences from azerbaijani-ner (`--gold-dir` or `AZ_NER_GOLD_DIR`), WikiANN train, entity-free Wikipedia and synthetic office-style sentences, two annotation modes, validation/test texts removed by exact match.
-- `kernels/qlora-train`: QLoRA training, validation, one test evaluation. `kernels/gguf-export`: merge adapter, Q4_K_M GGUF. Kernel metadata uses `YOUR_KAGGLE_USERNAME` placeholders (set `KAGGLE_USERNAME`). Weights are not released. Details: [results.md, section 6](results.md#6-qlora-fine-tune-of-qwen25-3b).
+- Corpus builder (two-mode run): gold re-split train sentences from azerbaijani-ner (`--gold-dir` or `AZ_NER_GOLD_DIR`), WikiANN train, entity-free Wikipedia and synthetic office-style sentences, two annotation modes, validation/test texts removed by exact match.
+- `kernels/qlora-wikiann` (WikiANN train + entity-free sentences) and `kernels/qlora-two-mode` (gold and WikiANN annotation modes): QLoRA training, validation, one test evaluation. `kernels/gguf-export`: merge adapter, Q4_K_M GGUF. Kernel metadata uses `YOUR_KAGGLE_USERNAME` placeholders (set `KAGGLE_USERNAME`). Weights are not released. Details: [results.md, section 6](results.md#6-qlora-fine-tune-of-qwen25-3b).
 
 ## 4. Acceptance criteria and status
 
@@ -65,5 +65,5 @@ WikiANN az (train / validation / test, cached JSONL: src/data.py)    entity-free
 3. Local Ollama CPU context sweep (`reports/ollama_context_bench.json`) and 100-sentence extraction (`reports/runs/extract_qwen2.5-3b-q4_n100.json`). Done.
 4. HITL pre-labels and summary (`reports/hitl_labelstudio_prelabels.json`, `reports/hitl_summary.json`). Done.
 5. Kaggle 2x T4 vLLM benchmark (`reports/vllm_benchmark_results.json`) and validated prompt, filter and threshold experiments. Done.
-6. QLoRA fine-tune evaluation (`reports/qlora_eval.json`). Done; weights not released.
+6. QLoRA fine-tune evaluation (`reports/qlora_wikiann_eval.json`, `reports/qlora_two_mode_eval.json`). Done; weights not released.
 7. Local GPU / llama.cpp CUDA benchmarks and the Q4_K_M / Q5_K_M / Q8_0 comparison. Not done (no CUDA backend in the local packages; larger GGUF downloads were cancelled).

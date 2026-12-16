@@ -16,13 +16,15 @@ Strict entity-level micro F1 on the WikiANN `az` test split (n=1,000, 95% bootst
 | Qwen2.5-7B FP16, first 2-shot prompt (v1) | 0.6096 [0.5815, 0.6386] | not measured |
 | Qwen2.5-7B FP16, v3 + knn_mixed (k=16) + lowercase filter | 0.8611 [0.8414, 0.8809] | 0.0531 (13/245) |
 | Qwen2.5-14B AWQ, same + tau=0.97 (selected on validation by a pre-registered rule) | 0.8563 [0.8356, 0.8757] | 0.0327 (8/245) |
-| Qwen2.5-3B QLoRA fine-tune, no retrieval or filter (weights not released) | 0.8371 [0.815, 0.8563] | 0.0163 (4/245) |
+| Qwen2.5-3B FP16, v3 + knn_mixed (k=8) + lowercase filter (same-size prompting) | 0.8230 [0.8, 0.8442] | 0.1755 (43/245) |
+| **Qwen2.5-3B QLoRA fine-tune on WikiANN train** (no retrieval, no filter) | **0.879** [0.8598, 0.898] | 0.0286 (7/245) |
+| Qwen2.5-3B QLoRA, two annotation modes (gold + WikiANN style) | 0.8371 [0.815, 0.8563] | 0.0163 (4/245) |
 | Earlier fine-tuned XLM-RoBERTa-base, same WikiANN test (reference) | 0.8822 | not measured |
 
 - **Validation-only selection.** Prompts, filters, thresholds and the 14B setting were chosen on validation (`reports/selection_*.json`, [pre-registration](reports/lowercase_rule_preregistration.md)) before the matching test run.
 - **False positives are controlled without hurting F1.** From the v2 prompt to v3 + knn_mixed + lowercase filter, the 7B entity-free FP rate falls from 0.3918 to 0.0531 while WikiANN F1 goes from 0.8592 to 0.8611.
 - **Confidence ranks errors.** On 7B validation, per-entity confidence has AUC 0.81; reviewing the lowest-confidence 20% of entities catches 63% of errors (random: 20%).
-- **Fine-tune vs prompting.** A 3B QLoRA fine-tune scores below the 7B/14B prompt setups on WikiANN (0.8371) but needs no retrieval pool or filter and has the lowest FP rate (0.0163); on the human-corrected gold test of azerbaijani-ner it reaches 0.8791 (that repo's xlm-roberta-large + CRF: 0.9211). The 0.8822 row is an earlier XLM-R-base model on the same WikiANN test; WikiANN scores are helped by template overlap (see [limitations](#limitations)).
+- **Fine-tuning beats prompting at the same size and matches larger models.** The 3B QLoRA model trained on WikiANN reaches 0.879 against 0.8230 for 3B prompting, is above the 7B and 14B prompt setups (CIs overlap), and cuts entity-free false positives from 0.1755 to 0.0286, with no retrieval pool or filter at inference. A second run trained on two annotation styles at once trades WikiANN F1 (0.8371) for the human-corrected gold test of azerbaijani-ner (0.8791; that repo's xlm-roberta-large + CRF: 0.9211). The 0.8822 row is an earlier XLM-R-base model on the same WikiANN test; WikiANN scores are helped by template overlap (see [limitations](#limitations)).
 
 All tables, protocols and caveats: [docs/results.md](docs/results.md).
 
@@ -81,7 +83,7 @@ python -m src.vllm_eval --model Qwen/Qwen2.5-7B-Instruct --label vllm-qwen2.5-7b
 python -m src.hitl --model qwen2.5-3b-q4 --limit 50                                            # Label Studio pre-labels
 ```
 
-The Compose demo needs `models/qwen2.5-3b-instruct-q4_k_m.gguf` (not in the repository). QLoRA: `python -m scripts.build_qlora_corpus --gold-dir <azerbaijani-ner>/data/resplit` (or set `AZ_NER_GOLD_DIR`), then the Kaggle kernels in `kaggle/kernels/`; set `KAGGLE_USERNAME`, because the kernel metadata uses `YOUR_KAGGLE_USERNAME` placeholders. Details: [docs/results.md](docs/results.md#6-qlora-fine-tune-of-qwen25-3b).
+The Compose demo needs `models/qwen2.5-3b-instruct-q4_k_m.gguf` (not in the repository). QLoRA: build a source dataset with `python kaggle/build_qlora_dataset.py <out> --variant wikiann` (the two-mode variant first needs `python -m scripts.build_qlora_corpus --gold-dir <azerbaijani-ner>/data/resplit`), then run the matching kernel in `kaggle/kernels/`; set `KAGGLE_USERNAME`, because the kernel metadata uses `YOUR_KAGGLE_USERNAME` placeholders. Details: [docs/results.md](docs/results.md#6-qlora-fine-tune-of-qwen25-3b).
 
 <details><summary>Fedora / Podman note</summary>
 
@@ -95,11 +97,11 @@ src/            core library: schema + aligner, prompting, negatives, postproces
                 runtime clients, vllm_eval, select_config, verify_predictions, hitl; src/api = FastAPI demo
 scripts/        derive_conventions, build_negatives, apply_postprocess, sweep_conf, apply_conf_threshold,
                 build_qlora_corpus
-kaggle/         build_qlora_dataset.py; kernels/qlora-train (QLoRA training + eval),
+kaggle/         build_qlora_dataset.py; kernels/qlora-wikiann and kernels/qlora-two-mode (QLoRA training + eval),
                 kernels/gguf-export (merge adapter, Q4_K_M GGUF)
 notebooks/      Kaggle notebooks: vllm_benchmark, extraction_eval, prompt_tuning, negatives,
                 confidence_threshold, confidence_14b_validation, confidence_14b_test
-reports/        summary files (selection_*.json, hitl_*.json, negatives_*, qlora_eval.json, ...)
+reports/        summary files (selection_*.json, hitl_*.json, negatives_*, qlora_wikiann_eval.json, qlora_two_mode_eval.json, ...)
 reports/runs/   raw run reports (extract_*.json), per-sentence predictions, sweeps; README.md = file-name glossary
 tests/          223 unit tests
 docs/           results.md (all tables), spec.md (design), plan.md (goals and status)

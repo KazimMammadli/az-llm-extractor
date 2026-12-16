@@ -17,7 +17,7 @@ subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"]
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "peft>=0.14.0", "gguf", "sentencepiece"], check=True)
 
 hits = [p.parent for p in Path("/kaggle/input").rglob("adapter_config.json") if p.parent.name == "best_adapter"]
-assert hits, "best_adapter not found: attach the az-llm-qlora-train kernel output"
+assert hits, "best_adapter not found: attach the output of az-llm-qlora-wikiann or az-llm-qlora-two-mode"
 ADAPTER = hits[0]
 SRC_ROOT = ADAPTER.parent
 print("adapter:", ADAPTER, flush=True)
